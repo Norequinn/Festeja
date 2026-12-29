@@ -12,7 +12,7 @@ import {
 import { api, resolveMediaUrl } from '../api';
 import { DatePickerField, ImageLightboxModal, ImagePickerField } from '../components/Pickers';
 import { Avatar, Badge, Button, Card, EmptyState, Input, ModalSheet } from '../components/UI';
-import { FONTS, ThemeColors, useTheme, formatCountdown, formatFriendlyDate } from '../theme';
+import { FONTS, ThemeColors, useTheme, formatCountdown, formatFriendlyDate, formatTitle } from '../theme';
 import type { MemberSummary, SurpriseMessage, WishlistItem } from '../types';
 
 interface Props {
@@ -285,7 +285,7 @@ export function MemberDetailScreen({
             />
           </TouchableOpacity>
           <View style={{ flex: 1, marginLeft: 14 }}>
-            <Text style={styles.name}>{member.name}</Text>
+            <Text style={styles.name}>{formatTitle(member.name)}</Text>
             <Text style={styles.job}>
               {member.jobTitle || 'Miembro del equipo'}
               {member.department ? ` · ${member.department}` : ''}
@@ -383,7 +383,7 @@ export function MemberDetailScreen({
           ) : (
             <View style={styles.colleagueBanner}>
               <Text style={styles.colleagueBannerText}>
-                🤫 Aquí pueden elegir cuál será el <Text style={{ fontWeight: '800' }}>Regalo Grupal</Text> o reservar un regalo individual. {member.name.split(' ')[0]} NO podrá ver ninguna selección.
+                🤫 Aqui pueden elegir cual sera el <Text style={{ fontWeight: '800' }}>Regalo Grupal</Text> o reservar un regalo individual. {member.name.split(' ')[0]} NO podra ver ninguna seleccion.
               </Text>
             </View>
           )}
@@ -391,11 +391,11 @@ export function MemberDetailScreen({
           {wishlist.length === 0 ? (
             <EmptyState
               emoji="🎁"
-              title="Lista de deseos vacía"
+              title="Lista de deseos vacia"
               description={
                 isSelf
-                  ? 'Agrega links, ideas o regalos que te encantarían recibir.'
-                  : `${member.name.split(' ')[0]} aún no ha agregado regalos a su wishlist.`
+                  ? 'Agrega links, ideas o regalos que te encantarian recibir.'
+                  : `${member.name.split(' ')[0]} aun no ha agregado regalos a su wishlist.`
               }
             />
           ) : (
@@ -405,7 +405,7 @@ export function MemberDetailScreen({
                   ? '🔥 Muy deseado'
                   : item.priority === 'LOW'
                   ? '💡 Idea extra'
-                  : '⭐ Me gustaría';
+                  : '⭐ Me gustaria';
               return (
                 <Card
                   key={item.id}
@@ -609,8 +609,8 @@ export function MemberDetailScreen({
           <Card style={styles.surpriseBanner}>
             <Text style={styles.surpriseBannerTitle}>🤫 Modo Sorpresa Activo</Text>
             <Text style={styles.surpriseBannerText}>
-              {member.name} NO tiene acceso a esta pestaña ni recibe notificaciones de aquí.
-              Úsenlo para coordinar el regalo grupal, la torta sorpresa o mensajes secretos.
+              {member.name} NO tiene acceso a esta pestaña ni recibe notificaciones de aqui.
+              Usenlo para coordinar el regalo grupal, la torta sorpresa o mensajes secretos.
             </Text>
           </Card>
 
@@ -678,7 +678,7 @@ export function MemberDetailScreen({
           <View>
             <Text style={styles.modalItemTitle}>👥 {groupGiftTarget.title}</Text>
             <Text style={styles.modalHint}>
-              Este regalo quedará destacado como el <Text style={{ fontWeight: '800' }}>Regalo Grupal</Text> para todo el equipo (en secreto: {member.name} NO lo verá) y todos podrán sumarse.
+              Este regalo quedara destacado como el <Text style={{ fontWeight: '800' }}>Regalo Grupal</Text> para todo el equipo (en secreto: {member.name} NO lo vera) y todos podran sumarse.
             </Text>
             <Input
               label="Nota para el equipo (opcional)"
@@ -706,12 +706,12 @@ export function MemberDetailScreen({
           <View>
             <Text style={styles.modalItemTitle}>🎁 {reserveTarget.title}</Text>
             <Text style={styles.modalHint}>
-              {member.name} NO verá esta reserva. El resto del equipo sabrá que ya está cubierto
+              {member.name} NO vera esta reserva. El resto del equipo sabra que ya esta cubierto
               para evitar regalos repetidos.
             </Text>
             <Input
               label="Nota para el equipo (opcional)"
-              placeholder="Ej. Lo compro a medias con alguien más..."
+              placeholder="Ej. Lo compro a medias con alguien mas..."
               value={reserveNote}
               onChangeText={setReserveNote}
             />
@@ -733,7 +733,7 @@ export function MemberDetailScreen({
       >
         <Input
           label="Nombre del regalo"
-          placeholder="Ej. Teclado mecánico, termo, libro..."
+          placeholder="Ej. Teclado mecanico, termo, libro..."
           value={wishTitle}
           onChangeText={setWishTitle}
         />
@@ -789,7 +789,7 @@ export function MemberDetailScreen({
           value={editAvatarImg}
           onChange={setEditAvatarImg}
         />
-        <Input label="Cargo / Área" value={editJob} onChangeText={setEditJob} />
+        <Input label="Cargo / Area" value={editJob} onChangeText={setEditJob} />
         <DatePickerField
           label="Fecha de cumpleaños"
           mode="birthday"
@@ -815,7 +815,7 @@ export function MemberDetailScreen({
         <Input label="Colores favoritos" value={editColors} onChangeText={setEditColors} />
         <Input
           label="Alergias alimentarias"
-          placeholder="Ej. Maní, lactosa, Ninguna"
+          placeholder="Ej. Mani, lactosa, Ninguna"
           value={editAllergies}
           onChangeText={setEditAllergies}
         />

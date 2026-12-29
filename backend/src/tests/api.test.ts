@@ -76,7 +76,7 @@ async function runTests() {
       method: 'POST',
       headers: { Authorization: `Bearer ${luisToken}` },
       body: JSON.stringify({
-        title: 'Audífonos Bluetooth',
+        title: 'Audifonos Bluetooth',
         estimatedPrice: '$50',
         priority: 'HIGH',
       }),
@@ -200,7 +200,7 @@ async function runTests() {
         dueDate: '2026-11-25',
         amountPerPerson: 12,
         buyerName: 'Ana Admin',
-        paymentMethod: 'Pago Móvil',
+        paymentMethod: 'Pago Movil',
         bankName: 'Banesco',
         accountOrPhone: '0414-000-1122',
         documentId: 'V-20.000.000',
@@ -305,7 +305,7 @@ async function runTests() {
       method: 'POST',
       headers: { Authorization: `Bearer ${adminToken}` },
       body: JSON.stringify({
-        message: '¿Qué torta quieren?',
+        message: '¿Que torta quieren?',
         emoji: '🎂',
         pollOptions: ['Tres Leches', 'Chocolate'],
       }),
@@ -343,7 +343,7 @@ async function runTests() {
     assert.equal(chatRes.status, 201);
     assert.equal(chatRes.body.message.text, '¡Hola equipo!');
 
-    console.log('✅ Todos los tests de integración del backend pasaron (11/11)!');
+    console.log('✅ Todos los tests de integracion del backend pasaron (11/11)!');
   } finally {
     if (createdSpaceId) {
       await prisma.space.delete({ where: { id: createdSpaceId } }).catch(() => {});
@@ -354,6 +354,6 @@ async function runTests() {
 }
 
 runTests().catch((err) => {
-  console.error('❌ Test falló:', err);
+  console.error('❌ Test fallo:', err);
   process.exit(1);
 });

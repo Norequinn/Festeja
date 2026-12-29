@@ -89,18 +89,18 @@ export function InstallAppBanner() {
         </View>
         <View style={{ flex: 1 }}>
           <Text style={styles.title} numberOfLines={1}>
-            Instalar Festeja en tu teléfono
+            Instalar Festeja en tu telefono
           </Text>
           <Text style={styles.sub} numberOfLines={1}>
             {deferredPrompt
               ? 'Acceso directo a pantalla completa'
               : isIOS
-              ? 'Agrégala a tu pantalla de inicio en Safari'
-              : 'Ábrela como app sin barra de navegador'}
+              ? 'Agregala a tu pantalla de inicio en Safari'
+              : 'Abrela como app sin barra de navegador'}
           </Text>
         </View>
         <TouchableOpacity activeOpacity={0.85} onPress={handleInstallClick} style={styles.installBtn}>
-          <Text style={styles.installBtnText}>{deferredPrompt ? 'Instalar' : 'Ver cómo'}</Text>
+          <Text style={styles.installBtnText}>{deferredPrompt ? 'Instalar' : 'Ver como'}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => setDismissed(true)}
@@ -118,9 +118,9 @@ export function InstallAppBanner() {
       >
         {isInAppBrowser ? (
           <View style={styles.stepBox}>
-            <Text style={styles.stepTitle}>⚠️ Estás dentro de WhatsApp / navegador interno</Text>
+            <Text style={styles.stepTitle}>⚠️ Estas dentro de WhatsApp / navegador interno</Text>
             <Text style={styles.stepDesc}>
-              Toca el menú superior (⋮ o Compartir) y selecciona{' '}
+              Toca el menu superior (⋮ o Compartir) y selecciona{' '}
               <Text style={{ fontFamily: FONTS.bold }}>"Abrir en Chrome"</Text> o{' '}
               <Text style={{ fontFamily: FONTS.bold }}>"Abrir en Safari"</Text> para poder instalar
               Festeja en tu pantalla de inicio.
@@ -129,16 +129,16 @@ export function InstallAppBanner() {
         ) : isIOS ? (
           <View style={{ gap: 12 }}>
             <View style={styles.stepBox}>
-              <Text style={styles.stepTitle}>1. Toca el botón Compartir en Safari</Text>
+              <Text style={styles.stepTitle}>1. Toca el boton Compartir en Safari</Text>
               <Text style={styles.stepDesc}>
-                Es el ícono del cuadrado con una flecha hacia arriba (⬆️) en la barra inferior de
+                Es el icono del cuadrado con una flecha hacia arriba (⬆️) en la barra inferior de
                 Safari.
               </Text>
             </View>
             <View style={styles.stepBox}>
               <Text style={styles.stepTitle}>2. Selecciona "Agregar a inicio"</Text>
               <Text style={styles.stepDesc}>
-                Desliza hacia abajo en el menú y toca{' '}
+                Desliza hacia abajo en el menu y toca{' '}
                 <Text style={{ fontFamily: FONTS.bold }}>"Agregar a inicio" (➕)</Text>, luego pulsa{' '}
                 <Text style={{ fontFamily: FONTS.bold }}>"Agregar"</Text>.
               </Text>
@@ -147,16 +147,16 @@ export function InstallAppBanner() {
         ) : (
           <View style={{ gap: 12 }}>
             <View style={styles.stepBox}>
-              <Text style={styles.stepTitle}>1. Abre el menú de Chrome (⋮)</Text>
+              <Text style={styles.stepTitle}>1. Abre el menu de Chrome (⋮)</Text>
               <Text style={styles.stepDesc}>
                 Toca los tres puntos en la esquina superior derecha de tu navegador.
               </Text>
             </View>
             <View style={styles.stepBox}>
-              <Text style={styles.stepTitle}>2. Toca "Instalar aplicación" o "Añadir a inicio"</Text>
+              <Text style={styles.stepTitle}>2. Toca "Instalar aplicacion" o "Añadir a inicio"</Text>
               <Text style={styles.stepDesc}>
-                Confirma y verás el ícono de <Text style={{ fontFamily: FONTS.bold }}>Festeja</Text>{' '}
-                listo junto a tus demás apps.
+                Confirma y veras el icono de <Text style={{ fontFamily: FONTS.bold }}>Festeja</Text>{' '}
+                listo junto a tus demas apps.
               </Text>
             </View>
           </View>

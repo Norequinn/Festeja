@@ -46,7 +46,7 @@ export const LIGHT_COLORS = {
 };
 
 export const DARK_COLORS: typeof LIGHT_COLORS = {
-  bg: '#121316', // Neutro oscuro carbón (NO azul)
+  bg: '#121316', // Neutro oscuro carbon (NO azul)
   bgDesktop: '#0B0C0E',
   surface: '#1C1E22',
   surfaceMuted: '#262930',
@@ -155,7 +155,7 @@ export const EVENT_TYPE_META: Record<
     bg: '#EFEFEF',
   },
   CELEBRATION: {
-    label: 'Celebración',
+    label: 'Celebracion',
     emoji: '🎉',
     color: '#2A6A6E',
     bg: '#EBF5F5',
@@ -177,7 +177,7 @@ export const MONTHS_ES = [
   'Diciembre',
 ];
 
-export const WEEKDAYS_ES = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+export const WEEKDAYS_ES = ['Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab', 'Dom'];
 
 export function formatFriendlyDate(ymd: string): string {
   const parts = ymd.split('-').map(Number);
@@ -186,10 +186,17 @@ export function formatFriendlyDate(ymd: string): string {
   return `${d} de ${MONTHS_ES[(m - 1) % 12]}`;
 }
 
+export function formatTitle(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[¡¿]/g, '');
+}
+
 export function formatCountdown(days: number | null | undefined): string {
   if (days === null || days === undefined) return '';
   if (days === 0) return '¡Hoy!';
   if (days === 1) return '¡Mañana!';
-  if (days < 0) return `Hace ${Math.abs(days)} días`;
-  return `En ${days} días`;
+  if (days < 0) return `Hace ${Math.abs(days)} dias`;
+  return `En ${days} dias`;
 }

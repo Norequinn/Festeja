@@ -13,7 +13,7 @@ import {
 import { api, resolveMediaUrl } from '../api';
 import { ImageLightboxModal, ImagePickerField } from '../components/Pickers';
 import { Avatar, EmptyState } from '../components/UI';
-import { FONTS, ThemeColors, useTheme } from '../theme';
+import { FONTS, ThemeColors, formatTitle, useTheme } from '../theme';
 import type { ChatMessage, MemberSummary, Space } from '../types';
 
 interface Props {
@@ -78,7 +78,7 @@ export function ChatScreen({ space, me, onOpenMember }: Props) {
       {/* Header */}
       <View style={styles.header}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.headerTitle}>💬 Chat de {space.name}</Text>
+          <Text style={styles.headerTitle}>💬 Chat de {formatTitle(space.name)}</Text>
           <Text style={styles.headerSub}>Conversa con todo el equipo y comparte fotos</Text>
         </View>
         <View style={styles.livePill}>
@@ -100,7 +100,7 @@ export function ChatScreen({ space, me, onOpenMember }: Props) {
         {messages.length === 0 ? (
           <EmptyState
             emoji="💬"
-            title="Inicia la conversación"
+            title="Inicia la conversacion"
             description="Saluda al equipo, coordina salidas o comparte fotos de celebraciones."
           />
         ) : (

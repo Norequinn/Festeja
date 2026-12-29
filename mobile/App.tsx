@@ -338,7 +338,7 @@ function AppContent() {
                             agendaMode === 'events' && styles.agendaSwitchTextActive,
                           ]}
                         >
-                          🎉 Eventos y Temáticas
+                          🎉 Eventos y Tematicas
                         </Text>
                       </TouchableOpacity>
                     </View>
@@ -422,8 +422,8 @@ function AppContent() {
                 onClose={() => setInviteModalOpen(false)}
               >
                 <Text style={styles.inviteDesc}>
-                  Comparte este código o enlace mágico por WhatsApp o correo para que el equipo
-                  cree su perfil rápido:
+                  Comparte este codigo o enlace magico por WhatsApp o correo para que el equipo
+                  cree su perfil rapido:
                 </Text>
                 <View style={styles.codeBox}>
                   <Text style={styles.codeBig}>{space.inviteCode}</Text>
@@ -448,7 +448,7 @@ function AppContent() {
                     }
                   />
                   <Button
-                    title="📤 Compartir invitación"
+                    title="📤 Compartir invitacion"
                     variant="secondary"
                     onPress={() =>
                       Share.share({

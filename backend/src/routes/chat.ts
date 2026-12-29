@@ -35,7 +35,7 @@ router.post('/', async (req: AuthedRequest, res) => {
   });
   const parsed = schema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: 'Mensaje inválido.' });
+    res.status(400).json({ error: 'Mensaje invalido.' });
     return;
   }
 

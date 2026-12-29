@@ -12,7 +12,7 @@ import {
 import { api, resolveMediaUrl } from '../api';
 import { ImageLightboxModal, ImagePickerField } from '../components/Pickers';
 import { Avatar, Badge, Button, Card, EmptyState, Input, ModalSheet, SectionHeader } from '../components/UI';
-import { FONTS, ThemeColors, useTheme, formatCountdown, formatFriendlyDate } from '../theme';
+import { FONTS, ThemeColors, useTheme, formatCountdown, formatFriendlyDate, formatTitle } from '../theme';
 import type { CalendarEntry, CelebrationPost, MemberSummary, Space } from '../types';
 
 interface Props {
@@ -151,7 +151,7 @@ export function HomeWallScreen({
             <View style={{ flex: 1 }}>
               <Text style={styles.heroSpaceLabel}>ESPACIO DE EQUIPO</Text>
               <Text style={styles.heroSpaceName} numberOfLines={1}>
-                {space.name}
+                {formatTitle(space.name)}
               </Text>
             </View>
           </View>
@@ -181,12 +181,12 @@ export function HomeWallScreen({
         </View>
       </Card>
 
-      {/* Alertas visuales próximos días */}
+      {/* Alertas visuales proximos dias */}
       {alerts.length > 0 && (
         <View style={{ marginTop: 16 }}>
           <View style={styles.alertHeader}>
             <Text style={styles.alertHeaderText}>
-              🔔 Alertas activas (próximos {space.reminderDaysBefore} días)
+              🔔 Alertas activas (proximos {space.reminderDaysBefore} dias)
             </Text>
           </View>
           {alerts.map((item) => (
@@ -213,16 +213,16 @@ export function HomeWallScreen({
         </View>
       )}
 
-      {/* Próximos eventos */}
+      {/* Proximos eventos */}
       <SectionHeader
-        title="Próximos eventos"
+        title="Proximos eventos"
         subtitle="Cumpleaños, aniversarios e intercambios"
       />
 
       {upcoming.length === 0 ? (
         <EmptyState
           emoji="📅"
-          title="Sin celebraciones próximas"
+          title="Sin celebraciones proximas"
           description="Invita a tu equipo o crea el primer evento del mes."
         />
       ) : (
@@ -279,8 +279,8 @@ export function HomeWallScreen({
       {posts.length === 0 ? (
         <EmptyState
           emoji="🎊"
-          title="El muro está esperando tu mensaje"
-          description="Publica una felicitación o recuerda una votación de temática."
+          title="El muro esta esperando tu mensaje"
+          description="Publica una felicitacion o recuerda una votacion de tematica."
         />
       ) : (
         <View style={{ gap: 12 }}>
@@ -405,7 +405,7 @@ export function HomeWallScreen({
         title="Publicar en el Muro"
         onClose={() => setComposerOpen(false)}
       >
-        <Text style={styles.label}>Elige un ícono</Text>
+        <Text style={styles.label}>Elige un icono</Text>
         <View style={{ flexDirection: 'row', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
           {POST_EMOJIS.map((em) => (
             <TouchableOpacity
@@ -418,7 +418,7 @@ export function HomeWallScreen({
           ))}
         </View>
 
-        <Text style={styles.label}>¿Dedicado a algún compañero? (opcional)</Text>
+        <Text style={styles.label}>¿Dedicado a algun compañero? (opcional)</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 14 }}>
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <TouchableOpacity
@@ -445,8 +445,8 @@ export function HomeWallScreen({
           label={includePoll ? 'Pregunta de la encuesta / mensaje' : 'Mensaje'}
           placeholder={
             includePoll
-              ? 'Ej. ¿Qué sabor de torta prefieren este mes?'
-              : '¡Feliz cumpleaños! Que sea un día increíble...'
+              ? 'Ej. ¿Que sabor de torta prefieren este mes?'
+              : '¡Feliz cumpleaños! Que sea un dia increible...'
           }
           multiline
           value={postMsg}
@@ -476,7 +476,7 @@ export function HomeWallScreen({
               <View key={`opt-${idx}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                 <View style={{ flex: 1 }}>
                   <Input
-                    placeholder={`Opción ${idx + 1}`}
+                    placeholder={`Opcion ${idx + 1}`}
                     value={opt}
                     onChangeText={(val) =>
                       setPollOptions((prev) => prev.map((o, i) => (i === idx ? val : o)))
@@ -495,7 +495,7 @@ export function HomeWallScreen({
             ))}
             {pollOptions.length < 5 && (
               <Button
-                title="+ Agregar otra opción"
+                title="+ Agregar otra opcion"
                 variant="outline"
                 small
                 onPress={() => setPollOptions((prev) => [...prev, ''])}

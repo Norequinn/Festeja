@@ -57,7 +57,7 @@ router.post('/', async (req: AuthedRequest, res) => {
 
   const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
   if (!match) {
-    res.status(400).json({ error: 'Formato de imagen inválido.' });
+    res.status(400).json({ error: 'Formato de imagen invalido.' });
     return;
   }
 
@@ -66,7 +66,7 @@ router.post('/', async (req: AuthedRequest, res) => {
   const buffer = Buffer.from(match[2], 'base64');
 
   if (buffer.length > 6 * 1024 * 1024) {
-    res.status(413).json({ error: 'La imagen es demasiado grande (máximo 6MB).' });
+    res.status(413).json({ error: 'La imagen es demasiado grande (maximo 6MB).' });
     return;
   }
 

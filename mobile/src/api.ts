@@ -69,7 +69,7 @@ export function getPublicInviteUrl(inviteCode: string, fallbackUrl: string): str
 
 export function getPublicWhatsappText(spaceName: string, inviteCode: string, fallbackUrl: string): string {
   const link = getPublicInviteUrl(inviteCode, fallbackUrl);
-  return `🎉 ¡Únete a "${spaceName}" en Festeja!\n\nCódigo de acceso: ${inviteCode}\nEnlace directo: ${link}\n\nCrea tu perfil, agrega tu wishlist y celebremos juntos 🎂🎁`;
+  return `🎉 ¡Unete a "${spaceName}" en Festeja!\n\nCodigo de acceso: ${inviteCode}\nEnlace directo: ${link}\n\nCrea tu perfil, agrega tu wishlist y celebremos juntos 🎂🎁`;
 }
 
 let authToken: string | null = null;
@@ -503,7 +503,7 @@ export const api = {
     );
   },
 
-  // Subida de imágenes
+  // Subida de imagenes
   uploadImage(dataUrl: string) {
     return request<{ url: string }>('/uploads', {
       method: 'POST',

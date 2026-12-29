@@ -35,7 +35,7 @@ const createSpaceSchema = z.object({
   reminderDaysBefore: z.number().int().min(1).max(30).optional().default(7),
   currency: z.string().min(1).max(8).optional().default('USD'),
   adminName: z.string().min(2, 'Tu nombre es requerido'),
-  adminEmail: z.string().email('Correo electrónico inválido'),
+  adminEmail: z.string().email('Correo electronico invalido'),
   pin: z.string().min(4, 'El PIN debe tener al menos 4 caracteres'),
   jobTitle: z.string().optional().default('Administrador'),
   birthDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Formato de fecha YYYY-MM-DD'),
@@ -43,9 +43,9 @@ const createSpaceSchema = z.object({
 });
 
 const joinSpaceSchema = z.object({
-  inviteCode: z.string().min(3, 'Código de invitación requerido'),
+  inviteCode: z.string().min(3, 'Codigo de invitacion requerido'),
   name: z.string().min(2, 'Tu nombre es requerido'),
-  email: z.string().email('Correo electrónico inválido'),
+  email: z.string().email('Correo electronico invalido'),
   pin: z.string().min(4, 'El PIN debe tener al menos 4 caracteres'),
   jobTitle: z.string().optional().default(''),
   department: z.string().optional().default(''),
@@ -67,7 +67,7 @@ const loginSchema = z.object({
 router.post('/create-space', async (req, res) => {
   const parsed = createSpaceSchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos inválidos' });
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos invalidos' });
     return;
   }
 
@@ -82,7 +82,7 @@ router.post('/create-space', async (req, res) => {
   let attempts = 0;
   while (await prisma.space.findUnique({ where: { inviteCode } })) {
     if (data.customInviteCode && attempts === 0) {
-      res.status(409).json({ error: `El código ${inviteCode} ya está en uso. Prueba con otro.` });
+      res.status(409).json({ error: `El codigo ${inviteCode} ya esta en uso. Prueba con otro.` });
       return;
     }
     inviteCode = generateInviteCode(data.spaceName);
@@ -150,7 +150,7 @@ router.get('/space-preview/:code', async (req, res) => {
   });
 
   if (!space) {
-    res.status(404).json({ error: 'No encontramos un espacio con ese código de invitación.' });
+    res.status(404).json({ error: 'No encontramos un espacio con ese codigo de invitacion.' });
     return;
   }
 
@@ -167,7 +167,7 @@ router.get('/space-preview/:code', async (req, res) => {
 router.post('/join', async (req, res) => {
   const parsed = joinSpaceSchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos inválidos' });
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos invalidos' });
     return;
   }
 
@@ -177,7 +177,7 @@ router.post('/join', async (req, res) => {
 
   const space = await prisma.space.findUnique({ where: { inviteCode: code } });
   if (!space) {
-    res.status(404).json({ error: 'Código de invitación inválido. Verifica con tu administrador.' });
+    res.status(404).json({ error: 'Codigo de invitacion invalido. Verifica con tu administrador.' });
     return;
   }
 
@@ -186,7 +186,7 @@ router.post('/join', async (req, res) => {
   });
   if (existing) {
     res.status(409).json({
-      error: 'Ya existe un perfil con ese correo en este espacio. Usa "Iniciar sesión".',
+      error: 'Ya existe un perfil con ese correo en este espacio. Usa "Iniciar sesion".',
     });
     return;
   }
@@ -242,7 +242,7 @@ router.post('/join', async (req, res) => {
 router.post('/login', async (req, res) => {
   const parsed = loginSchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: 'Completa el código de espacio, correo y PIN.' });
+    res.status(400).json({ error: 'Completa el codigo de espacio, correo y PIN.' });
     return;
   }
 
@@ -251,7 +251,7 @@ router.post('/login', async (req, res) => {
 
   const space = await prisma.space.findUnique({ where: { inviteCode: code } });
   if (!space) {
-    res.status(404).json({ error: 'Espacio no encontrado con ese código.' });
+    res.status(404).json({ error: 'Espacio no encontrado con ese codigo.' });
     return;
   }
 
@@ -302,7 +302,7 @@ router.post('/login', async (req, res) => {
  */
 router.post('/demo', async (req, res) => {
   if (!isDemoModeEnabled()) {
-    res.status(403).json({ error: 'El modo demo está desactivado en producción.' });
+    res.status(403).json({ error: 'El modo demo esta desactivado en produccion.' });
     return;
   }
   const { email } = req.body as { email?: string };

@@ -10,7 +10,7 @@ import {
 import { api } from '../api';
 import { DatePickerField } from '../components/Pickers';
 import { Avatar, Badge, Button, Card, EmptyState, Input, ModalSheet, SectionHeader } from '../components/UI';
-import { EVENT_TYPE_META, FONTS, ThemeColors, useTheme, formatCountdown, formatFriendlyDate } from '../theme';
+import { EVENT_TYPE_META, FONTS, ThemeColors, useTheme, formatCountdown, formatFriendlyDate, formatTitle } from '../theme';
 import type { EventDetail, MemberSummary, Space } from '../types';
 
 interface Props {
@@ -21,7 +21,7 @@ interface Props {
   onOpenMember: (memberId: string) => void;
 }
 
-const CHECKLIST_CATS = ['Comida', 'Bebidas', 'Decoración', 'Logística', 'Regalo'];
+const CHECKLIST_CATS = ['Comida', 'Bebidas', 'Decoracion', 'Logistica', 'Regalo'];
 const THEME_EMOJIS = ['🎬', '🕹️', '🥐', '🍕', '🌮', '🎤', '🎄', '🎨', '🏖️'];
 
 export function EventsScreen({
@@ -226,7 +226,7 @@ export function EventsScreen({
               bg={COLORS.secondaryLight}
             />
           </View>
-          <Text style={styles.detailTitle}>{selectedEvent.title}</Text>
+          <Text style={styles.detailTitle}>{formatTitle(selectedEvent.title)}</Text>
           {selectedEvent.description ? (
             <Text style={styles.detailDesc}>{selectedEvent.description}</Text>
           ) : null}
@@ -247,7 +247,7 @@ export function EventsScreen({
           {selectedEvent.selectedTheme ? (
             <View style={styles.winnerBanner}>
               <Text style={styles.winnerText}>
-                🏆 Temática elegida: {selectedEvent.selectedTheme}
+                🏆 Tematica elegida: {selectedEvent.selectedTheme}
               </Text>
             </View>
           ) : null}
@@ -259,7 +259,7 @@ export function EventsScreen({
             <Text style={styles.santaTitle}>🎅 Sorteo de Amigo Secreto</Text>
             {selectedEvent.secretSantaDrawn && selectedEvent.mySecretSantaReceiver ? (
               <View>
-                <Text style={styles.santaHint}>Tu amigo secreto asignado es (solo tú lo ves):</Text>
+                <Text style={styles.santaHint}>Tu amigo secreto asignado es (solo tu lo ves):</Text>
                 <TouchableOpacity
                   onPress={() => onOpenMember(selectedEvent.mySecretSantaReceiver!.id)}
                   style={styles.santaPersonBox}
@@ -290,11 +290,11 @@ export function EventsScreen({
             ) : (
               <View>
                 <Text style={styles.santaHint}>
-                  El sorteo aún no se ha realizado. Nadie podrá tocarse a sí mismo.
+                  El sorteo aun no se ha realizado. Nadie podra tocarse a si mismo.
                 </Text>
                 {isAdmin ? (
                   <Button
-                    title="🎲 Realizar sorteo automático ahora"
+                    title="🎲 Realizar sorteo automatico ahora"
                     variant="success"
                     loading={saving}
                     onPress={handleDrawSecretSanta}
@@ -339,14 +339,14 @@ export function EventsScreen({
           ))}
         </View>
 
-        {/* TAB 1: TEMÁTICAS Y VOTACIÓN */}
+        {/* TAB 1: TEMATICAS Y VOTACION */}
         {detailTab === 'themes' && (
           <View style={{ gap: 10 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
               <Text style={styles.tabHint}>
                 {selectedEvent.votingClosed
-                  ? 'Votación cerrada por el administrador.'
-                  : `Toca una temática para votar (${selectedEvent.totalVotes} votos)`}
+                  ? 'Votacion cerrada por el administrador.'
+                  : `Toca una tematica para votar (${selectedEvent.totalVotes} votos)`}
               </Text>
               {(!selectedEvent.votingClosed || isAdmin) && (
                 <Button title="+ Proponer" small onPress={() => setThemeModalOpen(true)} />
@@ -356,8 +356,8 @@ export function EventsScreen({
             {selectedEvent.themeOptions.length === 0 ? (
               <EmptyState
                 emoji="🎭"
-                title="Aún no hay temáticas propuestas"
-                description="Propón ideas como Noche de Cine, Fiesta Retro o Desayuno Sorpresa."
+                title="Aun no hay tematicas propuestas"
+                description="Propon ideas como Noche de Cine, Fiesta Retro o Desayuno Sorpresa."
               />
             ) : (
               selectedEvent.themeOptions.map((opt) => (
@@ -422,14 +422,14 @@ export function EventsScreen({
         {detailTab === 'checklist' && (
           <View style={{ gap: 10 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-              <Text style={styles.tabHint}>Divide quién lleva torta, bebidas o decoración</Text>
-              <Button title="+ Agregar ítem" small onPress={() => setCheckModalOpen(true)} />
+              <Text style={styles.tabHint}>Divide quien lleva torta, bebidas o decoracion</Text>
+              <Button title="+ Agregar item" small onPress={() => setCheckModalOpen(true)} />
             </View>
 
             {selectedEvent.checklistItems.length === 0 ? (
               <EmptyState
                 emoji="📝"
-                title="Checklist vacío"
+                title="Checklist vacio"
                 description="Agrega lo que hace falta para que cada persona se apunte."
               />
             ) : (
@@ -466,7 +466,7 @@ export function EventsScreen({
                       <Text style={styles.assigneeText}>
                         {item.assignedTo
                           ? `Lleva: ${item.assignedTo.avatarEmoji} ${item.assignedTo.name}`
-                          : 'Sin asignar todavía'}
+                          : 'Sin asignar todavia'}
                       </Text>
                     </View>
 
@@ -493,7 +493,7 @@ export function EventsScreen({
                   <Text style={styles.quotaOf}> / {selectedEvent.expectedTotal.toFixed(0)}</Text>
                 </Text>
                 <Badge
-                  label={`${selectedEvent.paidCount} de ${selectedEvent.totalMembers} al día`}
+                  label={`${selectedEvent.paidCount} de ${selectedEvent.totalMembers} al dia`}
                   color={COLORS.success}
                   bg={COLORS.successLight}
                 />
@@ -539,10 +539,10 @@ export function EventsScreen({
           </View>
         )}
 
-        {/* Modal: Proponer temática */}
+        {/* Modal: Proponer tematica */}
         <ModalSheet
           visible={themeModalOpen}
-          title="Proponer Temática"
+          title="Proponer Tematica"
           onClose={() => setThemeModalOpen(false)}
         >
           <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
@@ -557,34 +557,34 @@ export function EventsScreen({
             ))}
           </View>
           <Input
-            label="Nombre de la temática"
+            label="Nombre de la tematica"
             placeholder="Ej. Noche de Trivia & Pizza"
             value={themeTitle}
             onChangeText={setThemeTitle}
           />
           <Input
-            label="Descripción (opcional)"
-            placeholder="Idea de decoración, comida o lugar..."
+            label="Descripcion (opcional)"
+            placeholder="Idea de decoracion, comida o lugar..."
             multiline
             value={themeDesc}
             onChangeText={setThemeDesc}
           />
-          <Button title="Agregar a votación 🗳️" loading={saving} onPress={handleProposeTheme} />
+          <Button title="Agregar a votacion 🗳️" loading={saving} onPress={handleProposeTheme} />
         </ModalSheet>
 
-        {/* Modal: Agregar ítem checklist */}
+        {/* Modal: Agregar item checklist */}
         <ModalSheet
           visible={checkModalOpen}
           title="Agregar al Checklist"
           onClose={() => setCheckModalOpen(false)}
         >
           <Input
-            label="¿Qué hay que llevar o hacer?"
+            label="¿Que hay que llevar o hacer?"
             placeholder="Ej. Torta sin nueces, vasos, velitas..."
             value={checkTitle}
             onChangeText={setCheckTitle}
           />
-          <Text style={styles.label}>Categoría</Text>
+          <Text style={styles.label}>Categoria</Text>
           <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
             {CHECKLIST_CATS.map((cat) => (
               <TouchableOpacity
@@ -613,10 +613,10 @@ export function EventsScreen({
               {checkClaim ? <Text style={{ color: '#FFF', fontWeight: '900' }}>✓</Text> : null}
             </View>
             <Text style={{ fontSize: 14, fontWeight: '700', color: COLORS.secondary }}>
-              Asignármelo a mí ("Yo lo llevo")
+              Asignarmelo a mi ("Yo lo llevo")
             </Text>
           </TouchableOpacity>
-          <Button title="Guardar ítem" loading={saving} onPress={handleAddChecklist} />
+          <Button title="Guardar item" loading={saving} onPress={handleAddChecklist} />
         </ModalSheet>
       </ScrollView>
     );
@@ -631,8 +631,8 @@ export function EventsScreen({
       showsVerticalScrollIndicator={false}
     >
       <SectionHeader
-        title="Eventos y Temáticas"
-        subtitle="Vota temáticas, reparte el checklist y lleva cuotas"
+        title="Eventos y Tematicas"
+        subtitle="Vota tematicas, reparte el checklist y lleva cuotas"
         right={
           isAdmin ? (
             <Button title="+ Nuevo" small onPress={() => setCreateOpen(true)} />
@@ -645,7 +645,7 @@ export function EventsScreen({
       {events.length === 0 ? (
         <EmptyState
           emoji="🎉"
-          title="Todavía no hay eventos creados"
+          title="Todavia no hay eventos creados"
           description="El administrador puede crear el Cumpleaños del Mes o el Amigo Secreto."
         />
       ) : (
@@ -681,7 +681,7 @@ export function EventsScreen({
                     <Text style={styles.evTheme}>🏆 {ev.selectedTheme}</Text>
                   ) : ev.themeOptions.length > 0 ? (
                     <Text style={styles.evVoting}>
-                      🗳️ {ev.themeOptions.length} temáticas en votación ({ev.totalVotes} votos)
+                      🗳️ {ev.themeOptions.length} tematicas en votacion ({ev.totalVotes} votos)
                     </Text>
                   ) : null}
 
@@ -706,7 +706,7 @@ export function EventsScreen({
       {/* Modal: Crear evento (Admin) */}
       <ModalSheet
         visible={createOpen}
-        title="Crear Celebración"
+        title="Crear Celebracion"
         onClose={() => setCreateOpen(false)}
       >
         <Input
@@ -715,7 +715,7 @@ export function EventsScreen({
           value={evTitle}
           onChangeText={setEvTitle}
         />
-        <Text style={styles.label}>Tipo de celebración</Text>
+        <Text style={styles.label}>Tipo de celebracion</Text>
         <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
           {(['BIRTHDAY_GROUP', 'SECRET_SANTA', 'GIFT_EXCHANGE', 'ANNIVERSARY', 'CELEBRATION'] as const).map(
             (t) => {
@@ -760,13 +760,13 @@ export function EventsScreen({
         </View>
 
         <Input
-          label="Temáticas iniciales a votar (separadas por coma)"
+          label="Tematicas iniciales a votar (separadas por coma)"
           placeholder="Noche de Cine, Fiesta Retro, Desayuno Sorpresa"
           value={evThemesRaw}
           onChangeText={setEvThemesRaw}
         />
         <Input
-          label="Notas / descripción"
+          label="Notas / descripcion"
           placeholder="Detalles importantes, alergias a cuidar..."
           multiline
           value={evDesc}

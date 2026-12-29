@@ -17,7 +17,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import { resolveMediaUrl } from '../api';
-import { FONTS, SHADOW, ThemeColors, useTheme } from '../theme';
+import { FONTS, SHADOW, ThemeColors, formatTitle, useTheme } from '../theme';
 
 export function Card({
   children,
@@ -174,7 +174,7 @@ export function SectionHeader({
   return (
     <View style={styles.sectionHeader}>
       <View style={{ flex: 1 }}>
-        <Text style={styles.sectionTitle}>{title}</Text>
+        <Text style={styles.sectionTitle}>{formatTitle(title)}</Text>
         {subtitle ? <Text style={styles.sectionSubtitle}>{subtitle}</Text> : null}
       </View>
       {right}
@@ -196,7 +196,7 @@ export function EmptyState({
   return (
     <View style={styles.emptyState}>
       <Text style={{ fontSize: 38, marginBottom: 8 }}>{emoji}</Text>
-      <Text style={styles.emptyTitle}>{title}</Text>
+      <Text style={styles.emptyTitle}>{formatTitle(title)}</Text>
       <Text style={styles.emptyDesc}>{description}</Text>
     </View>
   );
@@ -226,7 +226,7 @@ export function ModalSheet({
           <View style={styles.grabber} />
           <View style={styles.modalHeader}>
             <Text style={styles.modalTitle} numberOfLines={1}>
-              {title}
+              {formatTitle(title)}
             </Text>
             <TouchableOpacity
               onPress={onClose}

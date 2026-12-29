@@ -25,7 +25,7 @@ export function verifyToken(token: string): AuthPayload {
 export async function requireAuth(req: AuthedRequest, res: Response, next: NextFunction) {
   const header = req.headers.authorization;
   if (!header || !header.startsWith('Bearer ')) {
-    res.status(401).json({ error: 'Sesión no iniciada. Falta token de acceso.' });
+    res.status(401).json({ error: 'Sesion no iniciada. Falta token de acceso.' });
     return;
   }
 
@@ -39,7 +39,7 @@ export async function requireAuth(req: AuthedRequest, res: Response, next: NextF
     });
 
     if (!member) {
-      res.status(401).json({ error: 'Tu sesión expiró o el perfil ya no existe.' });
+      res.status(401).json({ error: 'Tu sesion expiro o el perfil ya no existe.' });
       return;
     }
 
@@ -50,13 +50,13 @@ export async function requireAuth(req: AuthedRequest, res: Response, next: NextF
     };
     next();
   } catch {
-    res.status(401).json({ error: 'Token inválido o expirado.' });
+    res.status(401).json({ error: 'Token invalido o expirado.' });
   }
 }
 
 export function requireAdmin(req: AuthedRequest, res: Response, next: NextFunction) {
   if (!req.user || req.user.role !== 'ADMIN') {
-    res.status(403).json({ error: 'Solo los administradores del espacio pueden realizar esta acción.' });
+    res.status(403).json({ error: 'Solo los administradores del espacio pueden realizar esta accion.' });
     return;
   }
   next();
@@ -78,6 +78,6 @@ export function buildMagicLinks(inviteCode: string) {
     inviteCode,
     appLink: `festeja://join/${inviteCode}`,
     webLink: `http://localhost:8081/?join=${inviteCode}`,
-    whatsappText: `🎉 ¡Únete a nuestro espacio de celebraciones en Festeja!\n\nCódigo de acceso: ${inviteCode}\nEnlace rápido: http://localhost:8081/?join=${inviteCode}\n\nCrea tu perfil, agrega tu wishlist y celebremos juntos 🎂🎁`,
+    whatsappText: `🎉 ¡Unete a nuestro espacio de celebraciones en Festeja!\n\nCodigo de acceso: ${inviteCode}\nEnlace rapido: http://localhost:8081/?join=${inviteCode}\n\nCrea tu perfil, agrega tu wishlist y celebremos juntos 🎂🎁`,
   };
 }

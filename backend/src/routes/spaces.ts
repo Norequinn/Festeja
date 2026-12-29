@@ -43,7 +43,7 @@ router.get('/current', async (req: AuthedRequest, res) => {
 router.patch('/current', requireAdmin, async (req: AuthedRequest, res) => {
   const parsed = updateSpaceSchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos inválidos' });
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos invalidos' });
     return;
   }
 
@@ -71,14 +71,14 @@ router.post('/current/regenerate-code', requireAdmin, async (req: AuthedRequest,
     : generateInviteCode(space.name);
 
   if (nextCode.length < 4) {
-    res.status(400).json({ error: 'El código debe tener al menos 4 caracteres.' });
+    res.status(400).json({ error: 'El codigo debe tener al menos 4 caracteres.' });
     return;
   }
 
   const conflict = await prisma.space.findUnique({ where: { inviteCode: nextCode } });
   if (conflict && conflict.id !== space.id) {
     if (customCode) {
-      res.status(409).json({ error: `El código ${nextCode} ya está en uso.` });
+      res.status(409).json({ error: `El codigo ${nextCode} ya esta en uso.` });
       return;
     }
     while (await prisma.space.findUnique({ where: { inviteCode: nextCode } })) {
@@ -157,7 +157,7 @@ router.get('/calendar', async (req: AuthedRequest, res) => {
         id: `bday-${m.id}`,
         kind: 'BIRTHDAY',
         title: `Cumpleaños de ${m.name}`,
-        subtitle: m.jobTitle ? `${m.jobTitle}` : '¡Día especial!',
+        subtitle: m.jobTitle ? `${m.jobTitle}` : '¡Dia especial!',
         date: nextBday.nextDate,
         dayOfMonth: nextBday.day,
         month: nextBday.month,
@@ -220,8 +220,8 @@ router.get('/calendar', async (req: AuthedRequest, res) => {
       eventType: ev.type,
       title: ev.title,
       subtitle: ev.selectedTheme
-        ? `Temática: ${ev.selectedTheme}`
-        : ev.location || `${ev._count.themeOptions} temáticas en votación`,
+        ? `Tematica: ${ev.selectedTheme}`
+        : ev.location || `${ev._count.themeOptions} tematicas en votacion`,
       date: ev.eventDate,
       dayOfMonth: evD || 1,
       month: evM || month,
@@ -367,7 +367,7 @@ router.post('/wall', async (req: AuthedRequest, res) => {
   });
   const parsed = schema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Mensaje inválido' });
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Mensaje invalido' });
     return;
   }
 
@@ -405,7 +405,7 @@ router.post('/wall/:postId/react', async (req: AuthedRequest, res) => {
     where: { id: req.params.postId, spaceId: req.user!.spaceId },
   });
   if (!existingPost) {
-    res.status(404).json({ error: 'Publicación no encontrada.' });
+    res.status(404).json({ error: 'Publicacion no encontrada.' });
     return;
   }
 
@@ -441,13 +441,13 @@ router.post('/wall/:postId/poll/:optionId/vote', async (req: AuthedRequest, res)
     include: { pollOptions: { select: { id: true } } },
   });
   if (!existingPost) {
-    res.status(404).json({ error: 'Publicación no encontrada.' });
+    res.status(404).json({ error: 'Publicacion no encontrada.' });
     return;
   }
 
   const optionIds = existingPost.pollOptions.map((o) => o.id);
   if (!optionIds.includes(req.params.optionId)) {
-    res.status(404).json({ error: 'Opción de encuesta no encontrada.' });
+    res.status(404).json({ error: 'Opcion de encuesta no encontrada.' });
     return;
   }
 
@@ -486,7 +486,7 @@ router.post('/wall/:postId/like', async (req: AuthedRequest, res) => {
     where: { id: req.params.postId, spaceId: req.user!.spaceId },
   });
   if (!existing) {
-    res.status(404).json({ error: 'Publicación no encontrada.' });
+    res.status(404).json({ error: 'Publicacion no encontrada.' });
     return;
   }
 

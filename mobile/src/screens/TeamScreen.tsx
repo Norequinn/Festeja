@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { api, getPublicInviteUrl, getPublicWhatsappText } from '../api';
 import { Avatar, Badge, Button, Card, Input, ModalSheet, SectionHeader } from '../components/UI';
-import { FONTS, ThemeColors, useTheme, formatCountdown, formatFriendlyDate } from '../theme';
+import { FONTS, ThemeColors, useTheme, formatCountdown, formatFriendlyDate, formatTitle } from '../theme';
 import type { MemberSummary, Space } from '../types';
 
 interface Props {
@@ -86,7 +86,7 @@ export function TeamScreen({
     try {
       await Share.share({
         message: liveWhatsappText,
-        title: `Invitación a ${space.name}`,
+        title: `Invitacion a ${space.name}`,
       });
     } catch {
       // web fallback
@@ -108,7 +108,7 @@ export function TeamScreen({
         currency: currency.trim() || 'USD',
       });
       onSpaceUpdated(updated);
-      setFeedback('✅ Configuración guardada');
+      setFeedback('✅ Configuracion guardada');
     } catch (e: any) {
       setFeedback(`⚠️ ${e.message}`);
     } finally {
@@ -127,7 +127,7 @@ export function TeamScreen({
         magicLinks: res.magicLinks,
       });
       setCustomCode('');
-      setFeedback(`✅ Nuevo código activo: ${res.inviteCode}`);
+      setFeedback(`✅ Nuevo codigo activo: ${res.inviteCode}`);
     } catch (e: any) {
       setFeedback(`⚠️ ${e.message}`);
     } finally {
@@ -152,7 +152,7 @@ export function TeamScreen({
             size={52}
           />
           <View style={{ flex: 1, marginLeft: 12 }}>
-            <Text style={styles.myName}>{me.name}</Text>
+            <Text style={styles.myName}>{formatTitle(me.name)}</Text>
             <Text style={styles.mySub}>
               {me.role === 'ADMIN' ? '👑 Administrador' : '✨ Miembro'} · {me.jobTitle || 'Mi perfil'}
             </Text>
@@ -165,7 +165,7 @@ export function TeamScreen({
       <Card style={styles.inviteCard}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <View>
-            <Text style={styles.inviteLabel}>CÓDIGO DE INVITACIÓN</Text>
+            <Text style={styles.inviteLabel}>CODIGO DE INVITACION</Text>
             <Text style={styles.inviteCode}>{space.inviteCode}</Text>
           </View>
           {isAdmin && (
@@ -198,7 +198,7 @@ export function TeamScreen({
         <Card style={styles.demoSwitchCard}>
           <Text style={styles.demoSwitchTitle}>🧪 Cambiar de perfil (Demo Vepagos)</Text>
           <Text style={styles.demoSwitchSub}>
-            Prueba entrar como Mateo (cumpleañero) para ver cómo se ocultan las reservas de su
+            Prueba entrar como Mateo (cumpleañero) para ver como se ocultan las reservas de su
             wishlist y la pestaña Modo Sorpresa.
           </Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
@@ -229,7 +229,7 @@ export function TeamScreen({
         subtitle="Toca a un compañero para ver su wishlist y Modo Sorpresa"
       />
 
-      <Input placeholder="🔍 Buscar compañero por nombre o área..." value={query} onChangeText={setQuery} />
+      <Input placeholder="🔍 Buscar compañero por nombre o area..." value={query} onChangeText={setQuery} />
 
       <View style={{ gap: 10 }}>
         {filtered.map((m) => (
@@ -244,7 +244,7 @@ export function TeamScreen({
               <View style={{ flex: 1, marginLeft: 12 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                   <Text style={styles.memberName}>
-                    {m.name} {m.isSelf ? '(Tú)' : ''}
+                    {m.name} {m.isSelf ? '(Tu)' : ''}
                   </Text>
                   {m.role === 'ADMIN' && (
                     <Badge label="Admin" color={COLORS.secondary} bg={COLORS.secondaryLight} />
@@ -275,7 +275,7 @@ export function TeamScreen({
       </View>
 
       <Button
-        title="Cerrar sesión / Cambiar de espacio"
+        title="Cerrar sesion / Cambiar de espacio"
         variant="outline"
         onPress={onLogout}
         style={{ marginTop: 24 }}
@@ -284,7 +284,7 @@ export function TeamScreen({
       {/* Admin Space Settings Modal */}
       <ModalSheet
         visible={settingsOpen}
-        title="Configuración del Espacio"
+        title="Configuracion del Espacio"
         onClose={() => {
           setSettingsOpen(false);
           setFeedback('');
@@ -300,7 +300,7 @@ export function TeamScreen({
         <View style={{ flexDirection: 'row', gap: 10 }}>
           <View style={{ flex: 1 }}>
             <Input
-              label="Recordar días antes"
+              label="Recordar dias antes"
               keyboardType="numeric"
               value={reminderDays}
               onChangeText={setReminderDays}
@@ -310,19 +310,19 @@ export function TeamScreen({
             <Input label="Moneda de cuotas" value={currency} onChangeText={setCurrency} />
           </View>
         </View>
-        <Button title="Guardar configuración" loading={saving} onPress={saveSpaceSettings} />
+        <Button title="Guardar configuracion" loading={saving} onPress={saveSpaceSettings} />
 
         <View style={styles.divider} />
-        <Text style={styles.subTitle}>Cambiar o regenerar código de invitación</Text>
+        <Text style={styles.subTitle}>Cambiar o regenerar codigo de invitacion</Text>
         <Input
-          label="Código personalizado (opcional)"
+          label="Codigo personalizado (opcional)"
           placeholder="Ej. OFI-2026"
           autoCapitalize="characters"
           value={customCode}
           onChangeText={setCustomCode}
         />
         <Button
-          title="Actualizar código de acceso 🔄"
+          title="Actualizar codigo de acceso 🔄"
           variant="secondary"
           loading={saving}
           onPress={regenerateCode}

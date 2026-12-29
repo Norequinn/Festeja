@@ -313,7 +313,7 @@ export function ImagePickerField({
   label,
   value,
   onChange,
-  placeholder = 'Subir imagen desde galería',
+  placeholder = 'Subir imagen desde galeria',
   shape = 'square',
   compact = false,
 }: ImagePickerFieldProps) {
@@ -348,7 +348,7 @@ export function ImagePickerField({
     try {
       const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (!perm.granted) {
-        setErr('Permite el acceso a tus fotos para subir imágenes.');
+        setErr('Permite el acceso a tus fotos para subir imagenes.');
         return;
       }
 
@@ -365,7 +365,7 @@ export function ImagePickerField({
         await uploadDataUrl(`data:${mime};base64,${result.assets[0].base64}`);
       }
     } catch (e: any) {
-      setErr(e.message || 'Error abriendo la galería');
+      setErr(e.message || 'Error abriendo la galeria');
     }
   }
 

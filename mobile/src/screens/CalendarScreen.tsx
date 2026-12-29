@@ -96,7 +96,7 @@ export function CalendarScreen({ onOpenMember, onOpenEvent, onOpenPayment }: Pro
               {MONTHS_ES[month - 1]} {year}
             </Text>
             <Text style={styles.monthSub}>
-              {entries.length} {entries.length === 1 ? 'celebración' : 'celebraciones'} este mes
+              {entries.length} {entries.length === 1 ? 'celebracion' : 'celebraciones'} este mes
             </Text>
           </View>
           <TouchableOpacity onPress={() => shiftMonth(1)} style={styles.arrowBtn}>
@@ -198,7 +198,7 @@ export function CalendarScreen({ onOpenMember, onOpenEvent, onOpenPayment }: Pro
       {visibleEntries.length === 0 ? (
         <EmptyState
           emoji="🗓️"
-          title="Día despejado"
+          title="Dia despejado"
           description="No hay cumpleaños ni eventos registrados en esta fecha."
         />
       ) : (

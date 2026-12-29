@@ -48,8 +48,8 @@ async function seed() {
         shoeSize: '37',
         favoriteColors: 'Terracota, Beige, Verde oliva',
         allergies: 'Ninguna',
-        favoriteTreats: 'Tiramisú, café frío, chocolates oscuros',
-        hobbiesNotes: 'Amante del café de especialidad, cerámica y playlists indie.',
+        favoriteTreats: 'Tiramisu, cafe frio, chocolates oscuros',
+        hobbiesNotes: 'Amante del cafe de especialidad, ceramica y playlists indie.',
       },
     }),
     prisma.member.create({
@@ -60,23 +60,23 @@ async function seed() {
         pinHash,
         role: 'MEMBER',
         jobTitle: 'Senior Backend Dev',
-        department: 'Ingeniería',
+        department: 'Ingenieria',
         avatarEmoji: '🚀',
         avatarColor: '#6366F1',
-        birthDate: birthDateInDays(3, 1995), // ¡En 3 días! Dispara alerta inmediata
+        birthDate: birthDateInDays(3, 1995), // ¡En 3 dias! Dispara alerta inmediata
         workAnniversary: birthDateInDays(42, 2023),
         shirtSize: 'L',
         shoeSize: '42',
         favoriteColors: 'Azul marino, Negro, Verde bosque',
-        allergies: 'Maní y nueces (¡cuidado con las tortas!)',
-        favoriteTreats: 'Tres leches, gomitas ácidas, matcha',
-        hobbiesNotes: 'Teclados mecánicos, videojuegos retro y correr los domingos.',
+        allergies: 'Mani y nueces (¡cuidado con las tortas!)',
+        favoriteTreats: 'Tres leches, gomitas acidas, matcha',
+        hobbiesNotes: 'Teclados mecanicos, videojuegos retro y correr los domingos.',
       },
     }),
     prisma.member.create({
       data: {
         spaceId: space.id,
-        name: 'Sofía Mendoza',
+        name: 'Sofia Mendoza',
         email: 'sofia@vepagos.com',
         pinHash,
         role: 'MEMBER',
@@ -84,14 +84,14 @@ async function seed() {
         department: 'Diseño',
         avatarEmoji: '🎨',
         avatarColor: '#EC4899',
-        birthDate: birthDateInDays(6, 1996), // En 6 días! También en alerta
+        birthDate: birthDateInDays(6, 1996), // En 6 dias! Tambien en alerta
         workAnniversary: birthDateInDays(18, 2024),
         shirtSize: 'M',
         shoeSize: '38',
         favoriteColors: 'Lavanda, Coral, Amarillo pastel',
         allergies: 'Intolerante a la lactosa',
-        favoriteTreats: 'Macarons, brownie vegano, té chai',
-        hobbiesNotes: 'Fotografía analógica, plantas de interior y papelería bonita.',
+        favoriteTreats: 'Macarons, brownie vegano, te chai',
+        hobbiesNotes: 'Fotografia analogica, plantas de interior y papeleria bonita.',
       },
     }),
     prisma.member.create({
@@ -106,13 +106,13 @@ async function seed() {
         avatarEmoji: '⚡',
         avatarColor: '#10B981',
         birthDate: birthDateInDays(15, 1992),
-        workAnniversary: birthDateInDays(2, 2021), // Aniversario en 2 días
+        workAnniversary: birthDateInDays(2, 2021), // Aniversario en 2 dias
         shirtSize: 'M',
         shoeSize: '41',
         favoriteColors: 'Gris grafito, Blanco, Naranja',
         allergies: 'Mariscos',
-        favoriteTreats: 'Pie de limón, alfajores, cold brew',
-        hobbiesNotes: 'Pádel, asados de fin de semana y podcasts de negocios.',
+        favoriteTreats: 'Pie de limon, alfajores, cold brew',
+        hobbiesNotes: 'Padel, asados de fin de semana y podcasts de negocios.',
       },
     }),
     prisma.member.create({
@@ -123,7 +123,7 @@ async function seed() {
         pinHash,
         role: 'MEMBER',
         jobTitle: 'Mobile Engineer',
-        department: 'Ingeniería',
+        department: 'Ingenieria',
         avatarEmoji: '🌟',
         avatarColor: '#F59E0B',
         birthDate: birthDateInDays(34, 1997),
@@ -133,7 +133,7 @@ async function seed() {
         favoriteColors: 'Celeste, Lila, Blanco',
         allergies: 'Ninguna',
         favoriteTreats: 'Cheesecake de frutos rojos, galletas con chispas',
-        hobbiesNotes: 'Senderismo, lectura de ciencia ficción y termos bonitos.',
+        hobbiesNotes: 'Senderismo, lectura de ciencia ficcion y termos bonitos.',
       },
     }),
   ]);
@@ -148,7 +148,7 @@ async function seed() {
       estimatedPrice: '$45',
       priority: 'HIGH',
       isGroupGift: true,
-      groupGiftNote: 'Regalo grupal de la oficina · ¡Súmate!',
+      groupGiftNote: 'Regalo grupal de la oficina · ¡Sumate!',
       groupGiftSelectedById: camila.id,
       groupGiftParticipants: {
         create: [{ memberId: camila.id }, { memberId: diego.id }, { memberId: valeria.id }],
@@ -161,7 +161,7 @@ async function seed() {
       {
         ownerId: mateo.id,
         title: 'Keycaps PBT Retro Nintendo',
-        description: 'Set de teclas perfil Cherry para teclado mecánico 75%.',
+        description: 'Set de teclas perfil Cherry para teclado mecanico 75%.',
         url: 'https://www.amazon.com/s?k=retro+pbt+keycaps',
         estimatedPrice: '$35',
         priority: 'HIGH',
@@ -172,23 +172,23 @@ async function seed() {
       {
         ownerId: mateo.id,
         title: 'Libro: Designing Data-Intensive Applications',
-        description: 'Edición física tapa blanda.',
+        description: 'Edicion fisica tapa blanda.',
         estimatedPrice: '$40',
         priority: 'LOW',
       },
       {
         ownerId: sofia.id,
-        title: 'Rollo fotográfico Kodak Gold 200 (Pack x3)',
-        description: '35mm para mi cámara analógica.',
+        title: 'Rollo fotografico Kodak Gold 200 (Pack x3)',
+        description: '35mm para mi camara analogica.',
         estimatedPrice: '$28',
         priority: 'HIGH',
         reservedById: valeria.id,
         reservedAt: new Date(),
-        reservedNote: 'Ya lo pedí online',
+        reservedNote: 'Ya lo pedi online',
       },
       {
         ownerId: sofia.id,
-        title: 'Maceta cerámica minimalista color lavanda',
+        title: 'Maceta ceramica minimalista color lavanda',
         description: 'Mediana con platito para suculentas.',
         estimatedPrice: '$22',
         priority: 'MEDIUM',
@@ -196,20 +196,20 @@ async function seed() {
       {
         ownerId: camila.id,
         title: 'Prensa francesa de vidrio borosilicato',
-        description: 'Capacidad 600ml, ideal para café de la mañana.',
+        description: 'Capacidad 600ml, ideal para cafe de la mañana.',
         estimatedPrice: '$30',
         priority: 'HIGH',
       },
       {
         ownerId: diego.id,
-        title: 'Tubo de pelotas de pádel Head Pro S',
+        title: 'Tubo de pelotas de padel Head Pro S',
         description: 'Siempre hacen falta para el partido del jueves.',
         estimatedPrice: '$18',
         priority: 'MEDIUM',
       },
       {
         ownerId: valeria.id,
-        title: 'Lámpara LED cálida para monitor',
+        title: 'Lampara LED calida para monitor',
         description: 'Lightbar con regulador de brillo para programar de noche.',
         estimatedPrice: '$38',
         priority: 'HIGH',
@@ -222,8 +222,8 @@ async function seed() {
     data: {
       spaceId: space.id,
       createdById: camila.id,
-      title: 'Cumpleaños de Noviembre (Mateo & Sofía)',
-      description: '¡Celebramos juntos a Mateo y Sofía! Recuerden: torta SIN maní y opción sin lactosa.',
+      title: 'Cumpleaños de Noviembre (Mateo & Sofia)',
+      description: '¡Celebramos juntos a Mateo y Sofia! Recuerden: torta SIN mani y opcion sin lactosa.',
       type: 'BIRTHDAY_GROUP',
       eventDate: addDaysYMD(4, todayStart()),
       eventTime: '16:30',
@@ -239,7 +239,7 @@ async function seed() {
         eventId: bdayEvent.id,
         proposedById: camila.id,
         title: 'Noche de Cine & Cotufas',
-        description: 'Proyector en la terraza, crispetas, perros calientes y clásicos retro.',
+        description: 'Proyector en la terraza, crispetas, perros calientes y clasicos retro.',
         emoji: '🎬',
       },
     }),
@@ -248,7 +248,7 @@ async function seed() {
         eventId: bdayEvent.id,
         proposedById: diego.id,
         title: 'Fiesta Retro 90s',
-        description: 'Playlist noventera, snacks clásicos y dress code casual colorido.',
+        description: 'Playlist noventera, snacks clasicos y dress code casual colorido.',
         emoji: '🕹️',
       },
     }),
@@ -257,7 +257,7 @@ async function seed() {
         eventId: bdayEvent.id,
         proposedById: valeria.id,
         title: 'Desayuno Sorpresa Brunch',
-        description: 'Waffles, café de especialidad, fruta fresca y mimosas sin alcohol.',
+        description: 'Waffles, cafe de especialidad, fruta fresca y mimosas sin alcohol.',
         emoji: '🥐',
       },
     }),
@@ -277,7 +277,7 @@ async function seed() {
     data: [
       {
         eventId: bdayEvent.id,
-        title: 'Torta Tres Leches (SIN maní/nueces)',
+        title: 'Torta Tres Leches (SIN mani/nueces)',
         category: 'Comida',
         assignedToId: camila.id,
         estimatedCost: 28,
@@ -285,7 +285,7 @@ async function seed() {
       },
       {
         eventId: bdayEvent.id,
-        title: 'Postre sin lactosa para Sofía (brownie vegano)',
+        title: 'Postre sin lactosa para Sofia (brownie vegano)',
         category: 'Comida',
         assignedToId: valeria.id,
         estimatedCost: 14,
@@ -301,8 +301,8 @@ async function seed() {
       },
       {
         eventId: bdayEvent.id,
-        title: 'Globos, guirnalda y velitas mágicas',
-        category: 'Decoración',
+        title: 'Globos, guirnalda y velitas magicas',
+        category: 'Decoracion',
         assignedToId: null,
         estimatedCost: 10,
         completed: false,
@@ -310,7 +310,7 @@ async function seed() {
       {
         eventId: bdayEvent.id,
         title: 'Playlist colaborativa y parlante Bluetooth',
-        category: 'Logística',
+        category: 'Logistica',
         assignedToId: mateo.id,
         estimatedCost: 0,
         completed: true,
@@ -336,7 +336,7 @@ async function seed() {
       type: 'SECRET_SANTA',
       eventDate: addDaysYMD(25, todayStart()),
       eventTime: '18:00',
-      location: 'Salón Principal + Brindis',
+      location: 'Salon Principal + Brindis',
       selectedTheme: '🎄 Navidad Cozy & Sweaters',
       votingClosed: true,
       quotaAmount: 25,
@@ -349,7 +349,7 @@ async function seed() {
       {
         eventId: santaEvent.id,
         title: 'Tarjetas con pistas divertidas del Amigo Secreto',
-        category: 'Decoración',
+        category: 'Decoracion',
         assignedToId: sofia.id,
         estimatedCost: 5,
         completed: false,
@@ -371,19 +371,19 @@ async function seed() {
       {
         targetMemberId: mateo.id,
         authorId: camila.id,
-        message: '¡Equipo! En 3 días cumple Mateo 🎂 Ya reservé las keycaps retro de su wishlist. ¿Quién se suma con una tarjeta firmada?',
+        message: '¡Equipo! En 3 dias cumple Mateo 🎂 Ya reserve las keycaps retro de su wishlist. ¿Quien se suma con una tarjeta firmada?',
         isIdea: true,
       },
       {
         targetMemberId: mateo.id,
         authorId: diego.id,
-        message: 'Yo me apunto con la mitad de las keycaps y llevo los globos a las 4pm cuando esté en daily.',
+        message: 'Yo me apunto con la mitad de las keycaps y llevo los globos a las 4pm cuando este en daily.',
         isIdea: false,
       },
       {
         targetMemberId: mateo.id,
         authorId: sofia.id,
-        message: '¡Importante recordar que es alérgico al maní! Ya le avisé a la pastelería para que el Tres Leches sea 100% seguro.',
+        message: '¡Importante recordar que es alergico al mani! Ya le avise a la pasteleria para que el Tres Leches sea 100% seguro.',
         isIdea: true,
       },
     ],
@@ -396,7 +396,7 @@ async function seed() {
       authorId: camila.id,
       targetMemberId: diego.id,
       message:
-        '¡En 2 días Diego cumple 5 años en Vepagos! Gracias por toda la buena energía en el equipo 🏆⚡',
+        '¡En 2 dias Diego cumple 5 años en Vepagos! Gracias por toda la buena energia en el equipo 🏆⚡',
       emoji: '🏆',
       likesCount: 4,
       reactions: {
@@ -414,11 +414,11 @@ async function seed() {
     data: {
       spaceId: space.id,
       authorId: valeria.id,
-      message: '📊 Encuesta rápida para el compartir de este viernes: ¿qué bebida prefieren?',
+      message: '📊 Encuesta rapida para el compartir de este viernes: ¿que bebida prefieren?',
       emoji: '📊',
       pollOptions: {
         create: [
-          { label: '☕ Café frío & té chai', order: 0 },
+          { label: '☕ Cafe frio & te chai', order: 0 },
           { label: '🥤 Refrescos variados', order: 1 },
           { label: '🍹 Jugos naturales', order: 2 },
         ],
@@ -447,12 +447,12 @@ async function seed() {
       {
         spaceId: space.id,
         authorId: camila.id,
-        text: '¡Hola equipo! Bienvenidos al chat grupal de Vepagos 🎉 Por aquí coordinamos todo lo de los cumples y salidas.',
+        text: '¡Hola equipo! Bienvenidos al chat grupal de Vepagos 🎉 Por aqui coordinamos todo lo de los cumples y salidas.',
       },
       {
         spaceId: space.id,
         authorId: diego.id,
-        text: '¡Buenísimo! Ya subí mi pago de la colecta de noviembre en la pestaña de Pagos 💵',
+        text: '¡Buenisimo! Ya subi mi pago de la colecta de noviembre en la pestaña de Pagos 💵',
       },
       {
         spaceId: space.id,
@@ -468,8 +468,8 @@ async function seed() {
     data: {
       spaceId: space.id,
       createdById: camila.id,
-      title: 'Colecta Cumpleaños de Mateo y Sofía',
-      description: 'Para torta Tres Leches sin maní, brownie sin lactosa, decoración y bebidas.',
+      title: 'Colecta Cumpleaños de Mateo y Sofia',
+      description: 'Para torta Tres Leches sin mani, brownie sin lactosa, decoracion y bebidas.',
       dueDate: addDaysYMD(2, todayStart()),
       amountPerPerson: 12,
       currency: 'USD',
@@ -479,11 +479,11 @@ async function seed() {
       wishlistItemId: mateoGroupGift.id,
       buyerMemberId: camila.id,
       buyerName: 'Camila Rojas',
-      paymentMethod: 'Pago Móvil',
+      paymentMethod: 'Pago Movil',
       bankName: 'Banesco (0134)',
       accountOrPhone: '0414-555-8290',
       documentId: 'V-24.819.302',
-      paymentNotes: 'Colocar "Cumple Nov" en concepto y reportar referencia aquí.',
+      paymentNotes: 'Colocar "Cumple Nov" en concepto y reportar referencia aqui.',
     },
   });
 
@@ -504,7 +504,7 @@ async function seed() {
         amount: 12,
         status: 'CONFIRMED',
         reference: '#491820',
-        note: 'Listo por Pago Móvil',
+        note: 'Listo por Pago Movil',
         paidAt: new Date(),
       },
       {
@@ -524,7 +524,7 @@ async function seed() {
       spaceId: space.id,
       createdById: camila.id,
       title: 'Cuota Cumpleaños de Diego (Diciembre)',
-      description: 'Reserva anticipada para asado / compartir y regalo grupal de pádel.',
+      description: 'Reserva anticipada para asado / compartir y regalo grupal de padel.',
       dueDate: addDaysYMD(13, todayStart()),
       amountPerPerson: 15,
       currency: 'USD',
@@ -537,11 +537,11 @@ async function seed() {
       bankName: 'Chase Bank',
       accountOrPhone: 'valeria.pagos@vepagos.com',
       documentId: 'Titular: Valeria Cruz',
-      paymentNotes: 'Enviar captura o últimos 6 dígitos de confirmación.',
+      paymentNotes: 'Enviar captura o ultimos 6 digitos de confirmacion.',
     },
   });
 
-  console.log('✅ Espacio demo "Vepagos" creado con código VEP-2026 (PIN de prueba: 1234)');
+  console.log('✅ Espacio demo "Vepagos" creado con codigo VEP-2026 (PIN de prueba: 1234)');
 }
 
 seed()

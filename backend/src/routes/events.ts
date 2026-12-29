@@ -8,7 +8,7 @@ const router = Router();
 router.use(requireAuth);
 
 const createEventSchema = z.object({
-  title: z.string().min(2, 'El título del evento es requerido'),
+  title: z.string().min(2, 'El titulo del evento es requerido'),
   description: z.string().optional().default(''),
   type: z
     .enum(['BIRTHDAY_GROUP', 'SECRET_SANTA', 'GIFT_EXCHANGE', 'ANNIVERSARY', 'CELEBRATION'])
@@ -176,7 +176,7 @@ router.get('/:eventId', async (req: AuthedRequest, res) => {
 router.post('/', requireAdmin, async (req: AuthedRequest, res) => {
   const parsed = createEventSchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos inválidos' });
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos invalidos' });
     return;
   }
 
@@ -225,7 +225,7 @@ router.patch('/:eventId', requireAdmin, async (req: AuthedRequest, res) => {
 
   const parsed = schema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos inválidos' });
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos invalidos' });
     return;
   }
 
@@ -262,18 +262,18 @@ router.post('/:eventId/themes', async (req: AuthedRequest, res) => {
     return;
   }
   if (event.votingClosed && req.user!.role !== 'ADMIN') {
-    res.status(403).json({ error: 'La votación de temáticas ya está cerrada.' });
+    res.status(403).json({ error: 'La votacion de tematicas ya esta cerrada.' });
     return;
   }
 
   const schema = z.object({
-    title: z.string().min(2, 'Escribe el nombre de la temática'),
+    title: z.string().min(2, 'Escribe el nombre de la tematica'),
     description: z.string().optional().default(''),
     emoji: z.string().optional().default('🎈'),
   });
   const parsed = schema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos inválidos' });
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos invalidos' });
     return;
   }
 
@@ -301,13 +301,13 @@ router.post('/:eventId/themes/:optionId/vote', async (req: AuthedRequest, res) =
     return;
   }
   if (event.votingClosed) {
-    res.status(403).json({ error: 'La votación ya fue cerrada por el administrador.' });
+    res.status(403).json({ error: 'La votacion ya fue cerrada por el administrador.' });
     return;
   }
 
   const optionIds = event.themeOptions.map((o) => o.id);
   if (!optionIds.includes(req.params.optionId)) {
-    res.status(404).json({ error: 'Temática no encontrada.' });
+    res.status(404).json({ error: 'Tematica no encontrada.' });
     return;
   }
 
@@ -350,7 +350,7 @@ router.post('/:eventId/themes/:optionId/select', requireAdmin, async (req: Authe
     },
   });
   if (!option) {
-    res.status(404).json({ error: 'Temática no encontrada.' });
+    res.status(404).json({ error: 'Tematica no encontrada.' });
     return;
   }
 
@@ -375,11 +375,11 @@ router.delete('/:eventId/themes/:optionId', async (req: AuthedRequest, res) => {
     },
   });
   if (!option) {
-    res.status(404).json({ error: 'Temática no encontrada.' });
+    res.status(404).json({ error: 'Tematica no encontrada.' });
     return;
   }
   if (req.user!.role !== 'ADMIN' && option.proposedById !== req.user!.memberId) {
-    res.status(403).json({ error: 'Solo el administrador o quien propuso la temática puede eliminarla.' });
+    res.status(403).json({ error: 'Solo el administrador o quien propuso la tematica puede eliminarla.' });
     return;
   }
 
@@ -399,14 +399,14 @@ router.post('/:eventId/checklist', async (req: AuthedRequest, res) => {
   }
 
   const schema = z.object({
-    title: z.string().min(2, 'Describe qué hay que llevar'),
+    title: z.string().min(2, 'Describe que hay que llevar'),
     category: z.string().optional().default('Comida'),
     estimatedCost: z.number().min(0).optional().default(0),
     claimByMe: z.boolean().optional().default(false),
   });
   const parsed = schema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos inválidos' });
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos invalidos' });
     return;
   }
 
@@ -433,7 +433,7 @@ router.patch('/:eventId/checklist/:itemId', async (req: AuthedRequest, res) => {
     },
   });
   if (!item) {
-    res.status(404).json({ error: 'Ítem del checklist no encontrado.' });
+    res.status(404).json({ error: 'Item del checklist no encontrado.' });
     return;
   }
 
@@ -475,7 +475,7 @@ router.delete('/:eventId/checklist/:itemId', async (req: AuthedRequest, res) => 
     },
   });
   if (!item) {
-    res.status(404).json({ error: 'Ítem no encontrado.' });
+    res.status(404).json({ error: 'Item no encontrado.' });
     return;
   }
 

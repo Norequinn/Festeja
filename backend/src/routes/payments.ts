@@ -8,7 +8,7 @@ const router = Router();
 router.use(requireAuth);
 
 const paymentScheduleSchema = z.object({
-  title: z.string().min(2, 'El título del pago es requerido'),
+  title: z.string().min(2, 'El titulo del pago es requerido'),
   description: z.string().optional().default(''),
   dueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Formato de fecha YYYY-MM-DD'),
   amountPerPerson: z.number().min(0, 'El monto debe ser mayor o igual a 0'),
@@ -17,8 +17,8 @@ const paymentScheduleSchema = z.object({
   excludeTargetMember: z.boolean().optional().default(false),
   wishlistItemId: z.string().nullable().optional(),
   buyerMemberId: z.string().nullable().optional(),
-  buyerName: z.string().min(2, 'Indica quién realizará la compra'),
-  paymentMethod: z.string().min(2, 'Indica el método de pago').default('Transferencia'),
+  buyerName: z.string().min(2, 'Indica quien realizara la compra'),
+  paymentMethod: z.string().min(2, 'Indica el metodo de pago').default('Transferencia'),
   bankName: z.string().optional().default(''),
   accountOrPhone: z.string().optional().default(''),
   documentId: z.string().optional().default(''),
@@ -110,9 +110,9 @@ async function serializeSchedule(scheduleId: string, currentMemberId: string, sp
       ? `🎁 Regalo grupal: ${visibleGroupGift.title}${visibleGroupGift.estimatedPrice ? ` (${visibleGroupGift.estimatedPrice})` : ''}`
       : '',
     `🛍️ Responsable de la compra: ${schedule.buyerName}`,
-    `💳 Método: ${schedule.paymentMethod}${schedule.bankName ? ` (${schedule.bankName})` : ''}`,
-    schedule.accountOrPhone ? `📱 Cuenta / Teléfono: ${schedule.accountOrPhone}` : '',
-    schedule.documentId ? `🪪 Documento / Cédula: ${schedule.documentId}` : '',
+    `💳 Metodo: ${schedule.paymentMethod}${schedule.bankName ? ` (${schedule.bankName})` : ''}`,
+    schedule.accountOrPhone ? `📱 Cuenta / Telefono: ${schedule.accountOrPhone}` : '',
+    schedule.documentId ? `🪪 Documento / Cedula: ${schedule.documentId}` : '',
     schedule.paymentNotes ? `📝 Nota: ${schedule.paymentNotes}` : '',
   ]
     .filter(Boolean)
@@ -186,7 +186,7 @@ router.get('/:scheduleId', async (req: AuthedRequest, res) => {
 router.post('/', requireAdmin, async (req: AuthedRequest, res) => {
   const parsed = paymentScheduleSchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos inválidos' });
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos invalidos' });
     return;
   }
 
@@ -251,7 +251,7 @@ router.patch('/:scheduleId', requireAdmin, async (req: AuthedRequest, res) => {
 
   const parsed = updateScheduleSchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos inválidos' });
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos invalidos' });
     return;
   }
 
@@ -316,7 +316,7 @@ router.post('/:scheduleId/report', async (req: AuthedRequest, res) => {
   });
   const parsed = schema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: 'Datos de comprobante inválidos.' });
+    res.status(400).json({ error: 'Datos de comprobante invalidos.' });
     return;
   }
 
@@ -371,7 +371,7 @@ router.patch('/:scheduleId/records/:memberId', requireAdmin, async (req: AuthedR
   });
   const parsed = schema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: 'Estado de pago inválido.' });
+    res.status(400).json({ error: 'Estado de pago invalido.' });
     return;
   }
 

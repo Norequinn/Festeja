@@ -1,7 +1,7 @@
 {
   "name": "Festeja — Celebraciones de Equipo",
   "short_name": "Festeja",
-  "description": "Cumpleaños, wishlists secretas, temáticas, calendario de pagos, chat y Modo Sorpresa para tu equipo.",
+  "description": "Cumpleaños, wishlists secretas, tematicas, calendario de pagos, chat y Modo Sorpresa para tu equipo.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

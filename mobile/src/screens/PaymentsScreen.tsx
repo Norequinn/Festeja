@@ -23,7 +23,7 @@ import {
   ModalSheet,
   SectionHeader,
 } from '../components/UI';
-import { FONTS, ThemeColors, useTheme, formatCountdown, formatFriendlyDate } from '../theme';
+import { FONTS, ThemeColors, useTheme, formatCountdown, formatFriendlyDate, formatTitle } from '../theme';
 import type { MemberSummary, PaymentSchedule, Space, WishlistItem } from '../types';
 
 export interface PaymentPrefill {
@@ -43,7 +43,7 @@ interface Props {
 }
 
 const PAYMENT_METHODS = [
-  'Pago Móvil',
+  'Pago Movil',
   'Transferencia',
   'Zelle',
   'Efectivo',
@@ -80,7 +80,7 @@ export function PaymentsScreen({
   const [targetWishlist, setTargetWishlist] = useState<WishlistItem[]>([]);
   const [buyerMemberId, setBuyerMemberId] = useState<string | null>(me.id);
   const [buyerName, setBuyerName] = useState(me.name);
-  const [paymentMethod, setPaymentMethod] = useState('Pago Móvil');
+  const [paymentMethod, setPaymentMethod] = useState('Pago Movil');
   const [bankName, setBankName] = useState('');
   const [accountOrPhone, setAccountOrPhone] = useState('');
   const [documentId, setDocumentId] = useState('');
@@ -156,7 +156,7 @@ export function PaymentsScreen({
       setWishlistItemId(prefillPayment.wishlistItemId);
       setBuyerMemberId(me.id);
       setBuyerName(me.name);
-      setPaymentMethod('Pago Móvil');
+      setPaymentMethod('Pago Movil');
       setBankName('');
       setAccountOrPhone('');
       setDocumentId('');
@@ -184,7 +184,7 @@ export function PaymentsScreen({
     setWishlistItemId(null);
     setBuyerMemberId(me.id);
     setBuyerName(me.name);
-    setPaymentMethod('Pago Móvil');
+    setPaymentMethod('Pago Movil');
     setBankName('');
     setAccountOrPhone('');
     setDocumentId('');
@@ -216,7 +216,7 @@ export function PaymentsScreen({
 
   async function handleSaveSchedule() {
     if (!title.trim() || !dueDate.trim() || !buyerName.trim()) {
-      setFormError('Completa el título, la fecha de pago y el nombre de quien realiza la compra.');
+      setFormError('Completa el titulo, la fecha de pago y el nombre de quien realiza la compra.');
       return;
     }
     setSaving(true);
@@ -329,7 +329,7 @@ export function PaymentsScreen({
 
       <Input
         label="Concepto / Cumpleaños"
-        placeholder="Ej. Colecta Cumpleaños de Mateo y Sofía"
+        placeholder="Ej. Colecta Cumpleaños de Mateo y Sofia"
         value={title}
         onChangeText={setTitle}
       />
@@ -357,7 +357,7 @@ export function PaymentsScreen({
       </View>
 
       <Input
-        label="¿Qué cubre este pago? (opcional)"
+        label="¿Que cubre este pago? (opcional)"
         placeholder="Torta, globos, regalo grupal..."
         value={description}
         onChangeText={setDescription}
@@ -412,7 +412,7 @@ export function PaymentsScreen({
                   onPress={() => setWishlistItemId(null)}
                   style={[styles.giftOption, wishlistItemId === null && styles.giftOptionActive]}
                 >
-                  <Text style={styles.giftOptionTitle}>Sin regalo específico (solo cuota)</Text>
+                  <Text style={styles.giftOptionTitle}>Sin regalo especifico (solo cuota)</Text>
                 </TouchableOpacity>
                 {targetWishlist.map((w) => {
                   const active = wishlistItemId === w.id;
@@ -441,7 +441,7 @@ export function PaymentsScreen({
       ) : null}
 
       <View style={styles.divider} />
-      <Text style={styles.sectionMini}>🛍️ Datos de quien realizará la compra</Text>
+      <Text style={styles.sectionMini}>🛍️ Datos de quien realizara la compra</Text>
 
       <Text style={styles.fieldLabel}>Seleccionar compañero responsable</Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }}>
@@ -473,7 +473,7 @@ export function PaymentsScreen({
         onChangeText={setBuyerName}
       />
 
-      <Text style={styles.fieldLabel}>Método de pago</Text>
+      <Text style={styles.fieldLabel}>Metodo de pago</Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
         {PAYMENT_METHODS.map((pm) => {
           const active = paymentMethod === pm;
@@ -500,7 +500,7 @@ export function PaymentsScreen({
         </View>
         <View style={{ flex: 1 }}>
           <Input
-            label="Cédula / ID / Titular"
+            label="Cedula / ID / Titular"
             placeholder="Ej. V-24.819.302"
             value={documentId}
             onChangeText={setDocumentId}
@@ -509,7 +509,7 @@ export function PaymentsScreen({
       </View>
 
       <Input
-        label="Teléfono, N° de cuenta o Correo Zelle"
+        label="Telefono, N° de cuenta o Correo Zelle"
         placeholder="Ej. 0414-555-8290 o correo@banco.com"
         value={accountOrPhone}
         onChangeText={setAccountOrPhone}
@@ -564,7 +564,7 @@ export function PaymentsScreen({
             />
           </View>
 
-          <Text style={styles.detailTitle}>{selected.title}</Text>
+          <Text style={styles.detailTitle}>{formatTitle(selected.title)}</Text>
           {selected.description ? <Text style={styles.detailDesc}>{selected.description}</Text> : null}
 
           {selected.groupGift ? (
@@ -647,10 +647,10 @@ export function PaymentsScreen({
               <BankRow label="Banco / Entidad" value={selected.bankName} />
             ) : null}
             {selected.accountOrPhone ? (
-              <BankRow label="Teléfono / Cuenta" value={selected.accountOrPhone} />
+              <BankRow label="Telefono / Cuenta" value={selected.accountOrPhone} />
             ) : null}
             {selected.documentId ? (
-              <BankRow label="Cédula / ID" value={selected.documentId} />
+              <BankRow label="Cedula / ID" value={selected.documentId} />
             ) : null}
             <BankRow
               label="Monto exacto"
@@ -686,14 +686,14 @@ export function PaymentsScreen({
           <Card style={styles.myActionCard}>
             <Text style={styles.myActionTitle}>
               {selected.myRecord.status === 'REPORTED'
-                ? '⏳ Tu pago está reportado y esperando confirmación del Admin'
+                ? '⏳ Tu pago esta reportado y esperando confirmacion del Admin'
                 : `Tienes un pago pendiente de ${selected.currency} ${selected.myRecord.amount}`}
             </Text>
             <Button
               title={
                 selected.myRecord.status === 'REPORTED'
                   ? '✏️ Actualizar referencia de pago'
-                  : '✅ Ya pagué · Reportar comprobante'
+                  : '✅ Ya pague · Reportar comprobante'
               }
               variant="primary"
               onPress={() => {
@@ -735,7 +735,7 @@ export function PaymentsScreen({
                 />
                 <View style={{ flex: 1, marginLeft: 10 }}>
                   <Text style={styles.recName}>
-                    {rec.memberName} {rec.memberId === me.id ? '(Tú)' : ''}
+                    {rec.memberName} {rec.memberId === me.id ? '(Tu)' : ''}
                   </Text>
                   <Text style={styles.recMeta}>
                     {selected.currency} {rec.amount}
@@ -798,7 +798,7 @@ export function PaymentsScreen({
             .
           </Text>
           <Input
-            label="Número de referencia / comprobante"
+            label="Numero de referencia / comprobante"
             placeholder="Ej. #492018"
             value={reportRef}
             onChangeText={setReportRef}
@@ -851,9 +851,11 @@ export function PaymentsScreen({
       <Card style={styles.heroCard}>
         <Text style={styles.heroEyebrow}>CALENDARIO DE PAGOS · CUMPLEAÑOS</Text>
         <Text style={styles.heroTitle}>
-          {myPendingCount > 0
-            ? `Tienes ${myPendingCount} ${myPendingCount === 1 ? 'pago pendiente' : 'pagos pendientes'}`
-            : '¡Estás al día con las colectas! 🎉'}
+          {formatTitle(
+            myPendingCount > 0
+              ? `Tienes ${myPendingCount} ${myPendingCount === 1 ? 'pago pendiente' : 'pagos pendientes'}`
+              : 'Estas al dia con las colectas! 🎉'
+          )}
         </Text>
         <View style={styles.heroStats}>
           <View style={styles.heroStatPill}>
@@ -882,8 +884,8 @@ export function PaymentsScreen({
       {schedules.length === 0 ? (
         <EmptyState
           emoji="💵"
-          title="Aún no hay fechas de pago"
-          description="El administrador puede programar fechas de pago para los cumpleaños, indicar el monto y los datos de quien realizará la compra."
+          title="Aun no hay fechas de pago"
+          description="El administrador puede programar fechas de pago para los cumpleaños, indicar el monto y los datos de quien realizara la compra."
         />
       ) : (
         <View style={{ gap: 12 }}>

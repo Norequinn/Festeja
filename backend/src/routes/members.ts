@@ -89,7 +89,7 @@ router.get('/', async (req: AuthedRequest, res) => {
 router.patch('/me', async (req: AuthedRequest, res) => {
   const parsed = updateProfileSchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos inválidos' });
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos invalidos' });
     return;
   }
 
@@ -208,7 +208,7 @@ router.patch('/:memberId/role', requireAdmin, async (req: AuthedRequest, res) =>
   const schema = z.object({ role: z.enum(['ADMIN', 'MEMBER']) });
   const parsed = schema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: 'Rol inválido (ADMIN o MEMBER).' });
+    res.status(400).json({ error: 'Rol invalido (ADMIN o MEMBER).' });
     return;
   }
 
@@ -233,7 +233,7 @@ router.patch('/:memberId/role', requireAdmin, async (req: AuthedRequest, res) =>
 router.post('/me/wishlist', async (req: AuthedRequest, res) => {
   const parsed = wishlistItemSchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos inválidos' });
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Datos invalidos' });
     return;
   }
 
@@ -492,7 +492,7 @@ router.post('/:memberId/wishlist/:itemId/group-gift/join', async (req: AuthedReq
   });
 
   if (!item || !item.isGroupGift) {
-    res.status(404).json({ error: 'Este regalo no está activo como regalo grupal.' });
+    res.status(404).json({ error: 'Este regalo no esta activo como regalo grupal.' });
     return;
   }
 
@@ -557,7 +557,7 @@ router.post('/:memberId/wishlist/:itemId/group-gift/join', async (req: AuthedReq
 router.get('/:memberId/surprise', async (req: AuthedRequest, res) => {
   if (req.params.memberId === req.user!.memberId) {
     res.status(403).json({
-      error: '¡Shh! El Modo Sorpresa es secreto y no está disponible en tu propio perfil.',
+      error: '¡Shh! El Modo Sorpresa es secreto y no esta disponible en tu propio perfil.',
     });
     return;
   }
@@ -597,7 +597,7 @@ router.post('/:memberId/surprise', async (req: AuthedRequest, res) => {
   });
   const parsed = schema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Mensaje inválido' });
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Mensaje invalido' });
     return;
   }
 

@@ -84,7 +84,7 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
       setSpacePreview(preview);
     } catch (e: any) {
       setSpacePreview(null);
-      setError(e.message || 'Código no encontrado');
+      setError(e.message || 'Codigo no encontrado');
     }
   }
 
@@ -106,7 +106,7 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
       !demoMode &&
       (!inviteCode.trim() || !joinName.trim() || !joinEmail.trim() || joinPin.trim().length < 4)
     ) {
-      setError('Completa código de espacio, nombre, correo y un PIN de al menos 4 dígitos.');
+      setError('Completa codigo de espacio, nombre, correo y un PIN de al menos 4 digitos.');
       return;
     }
 
@@ -148,7 +148,7 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
       !demoMode &&
       (!spaceName.trim() || !adminName.trim() || !adminEmail.trim() || adminPin.trim().length < 4)
     ) {
-      setError('Completa el nombre de la empresa, tu nombre, correo y PIN (mínimo 4 caracteres).');
+      setError('Completa el nombre de la empresa, tu nombre, correo y PIN (minimo 4 caracteres).');
       return;
     }
 
@@ -188,7 +188,7 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
       return handleDemo();
     }
     if (!loginCode.trim() || !loginEmail.trim() || !loginPin.trim()) {
-      setError('Ingresa el código del espacio, tu correo y tu PIN.');
+      setError('Ingresa el codigo del espacio, tu correo y tu PIN.');
       return;
     }
 
@@ -227,7 +227,7 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
             />
           </View>
           <Text style={styles.tagline}>
-            Cumpleaños, wishlists con reserva secreta, temáticas, pagos y Modo Sorpresa para tu equipo.
+            Cumpleaños, wishlists con reserva secreta, tematicas, pagos y Modo Sorpresa para tu equipo.
           </Text>
         </View>
 
@@ -235,11 +235,11 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
         {demoMode && (
           <Card style={styles.demoCard}>
             <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
-              <Badge label="⚡ MODO PRUEBA RÁPIDA" color={COLORS.secondary} bg={COLORS.secondaryLight} />
+              <Badge label="⚡ MODO PRUEBA RAPIDA" color={COLORS.secondary} bg={COLORS.secondaryLight} />
               <Text style={styles.demoCode}>Sin llenar datos</Text>
             </View>
             <Text style={styles.demoText}>
-              Toca cualquier rol para ingresar al instante al espacio <Text style={{ fontWeight: '800' }}>Vepagos (VEP-2026)</Text>, o deja cualquier formulario vacío y pulsa el botón para entrar con datos automáticos:
+              Toca cualquier rol para ingresar al instante al espacio <Text style={{ fontWeight: '800' }}>Vepagos (VEP-2026)</Text>, o deja cualquier formulario vacio y pulsa el boton para entrar con datos automaticos:
             </Text>
             <View style={{ gap: 8 }}>
               <Button
@@ -304,15 +304,15 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
         <Card>
           {mode === 'join' && (
             <View>
-              <Text style={styles.cardTitle}>Unirme con código de invitación</Text>
+              <Text style={styles.cardTitle}>Unirme con codigo de invitacion</Text>
               <Text style={styles.cardHint}>
-                Pide el código (ej. VEP-2026) o abre el enlace mágico compartido por WhatsApp.
+                Pide el codigo (ej. VEP-2026) o abre el enlace magico compartido por WhatsApp.
               </Text>
 
               <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-end' }}>
                 <View style={{ flex: 1 }}>
                   <Input
-                    label="Código de acceso"
+                    label="Codigo de acceso"
                     placeholder="Ej. OFI-2026"
                     autoCapitalize="characters"
                     value={inviteCode}
@@ -333,7 +333,7 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
                 <View style={styles.previewBox}>
                   <Text style={styles.previewTitle}>🏢 {spacePreview.name}</Text>
                   <Text style={styles.previewSub}>
-                    {spacePreview.memberCount} personas celebrando aquí
+                    {spacePreview.memberCount} personas celebrando aqui
                     {spacePreview.description ? ` · ${spacePreview.description}` : ''}
                   </Text>
                 </View>
@@ -354,7 +354,7 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
                 </View>
               </ScrollView>
 
-              <Input label="Tu nombre completo" placeholder="Ej. Carla Pérez" value={joinName} onChangeText={setJoinName} />
+              <Input label="Tu nombre completo" placeholder="Ej. Carla Perez" value={joinName} onChangeText={setJoinName} />
               <Input
                 label="Correo"
                 placeholder="carla@empresa.com"
@@ -365,7 +365,7 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
               />
               <Input
                 label="PIN de acceso"
-                placeholder="4+ dígitos"
+                placeholder="4+ digitos"
                 secureTextEntry
                 value={joinPin}
                 onChangeText={setJoinPin}
@@ -379,7 +379,7 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
 
               <View style={styles.row2}>
                 <View style={{ flex: 1 }}>
-                  <Input label="Cargo / Área" placeholder="Ej. Diseño" value={joinJob} onChangeText={setJoinJob} />
+                  <Input label="Cargo / Area" placeholder="Ej. Diseño" value={joinJob} onChangeText={setJoinJob} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Input label="Talla de ropa" placeholder="S / M / L" value={joinShirt} onChangeText={setJoinShirt} />
@@ -388,7 +388,7 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
 
               <Input
                 label="Alergias alimentarias (¡salva vidas!)"
-                placeholder="Ej. Maní, lactosa o Ninguna"
+                placeholder="Ej. Mani, lactosa o Ninguna"
                 value={joinAllergies}
                 onChangeText={setJoinAllergies}
               />
@@ -415,7 +415,7 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
             <View>
               <Text style={styles.cardTitle}>Crear nuevo espacio de empresa</Text>
               <Text style={styles.cardHint}>
-                Serás el Administrador: podrás crear eventos, moderar temáticas y compartir el código.
+                Seras el Administrador: podras crear eventos, moderar tematicas y compartir el codigo.
               </Text>
 
               <Input
@@ -425,7 +425,7 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
                 onChangeText={setSpaceName}
               />
               <Input
-                label="Descripción corta (opcional)"
+                label="Descripcion corta (opcional)"
                 placeholder="Celebraciones del equipo de producto"
                 value={spaceDesc}
                 onChangeText={setSpaceDesc}
@@ -433,7 +433,7 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
               <View style={styles.row2}>
                 <View style={{ flex: 1 }}>
                   <Input
-                    label="Código (opcional)"
+                    label="Codigo (opcional)"
                     placeholder="Ej. OFI-2026"
                     autoCapitalize="characters"
                     value={customCode}
@@ -442,7 +442,7 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
                 </View>
                 <View style={{ flex: 1 }}>
                   <Input
-                    label="Avisar días antes"
+                    label="Avisar dias antes"
                     placeholder="7"
                     keyboardType="numeric"
                     value={reminderDays}
@@ -464,7 +464,7 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
               />
               <Input
                 label="PIN de acceso"
-                placeholder="4+ dígitos"
+                placeholder="4+ digitos"
                 secureTextEntry
                 value={adminPin}
                 onChangeText={setAdminPin}
@@ -477,7 +477,7 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
               />
 
               <Button
-                title={demoMode ? 'Crear espacio ✨ (o de prueba sin llenar)' : 'Crear espacio y generar código ✨'}
+                title={demoMode ? 'Crear espacio ✨ (o de prueba sin llenar)' : 'Crear espacio y generar codigo ✨'}
                 loading={loading}
                 onPress={handleCreateSpace}
                 style={{ marginTop: 6 }}
@@ -487,21 +487,21 @@ export function OnboardingScreen({ initialJoinCode, demoMode = false, onAuthenti
 
           {mode === 'login' && (
             <View>
-              <Text style={styles.cardTitle}>Iniciar sesión</Text>
+              <Text style={styles.cardTitle}>Iniciar sesion</Text>
               <Text style={styles.cardHint}>
                 {demoMode
                   ? 'En el espacio demo VEP-2026 puedes entrar con camila@vepagos.com o mateo@vepagos.com (PIN: 1234).'
-                  : 'Ingresa con el código de tu espacio, tu correo electrónico y tu PIN.'}
+                  : 'Ingresa con el codigo de tu espacio, tu correo electronico y tu PIN.'}
               </Text>
               <Input
-                label="Código del espacio"
+                label="Codigo del espacio"
                 placeholder="Ej. OFI-2026"
                 autoCapitalize="characters"
                 value={loginCode}
                 onChangeText={setLoginCode}
               />
               <Input
-                label="Correo electrónico"
+                label="Correo electronico"
                 placeholder="tu@empresa.com"
                 keyboardType="email-address"
                 autoCapitalize="none"
