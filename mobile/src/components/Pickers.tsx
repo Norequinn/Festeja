@@ -313,15 +313,18 @@ export function ImagePickerField({
   label,
   value,
   onChange,
-  placeholder = 'Subir imagen desde galeria',
+  placeholder = 'Subir imagen o tomar foto',
   shape = 'square',
   compact = false,
 }: ImagePickerFieldProps) {
   const { colors: COLORS } = useTheme();
   const styles = useMemo(() => createStyles(COLORS), [COLORS]);
   const [uploading, setUploading] = useState(false);
+  const [chooserOpen, setChooserOpen] = useState(false);
   const [err, setErr] = useState('');
-  const webInputRef = useRef<HTMLInputElement | null>(null);
+  const galleryInputRef = useRef<HTMLInputElement | null>(null);
+  const photosAppInputRef = useRef<HTMLInputElement | null>(null);
+  const cameraInputRef = useRef<HTMLInputElement | null>(null);
 
   const previewUri = resolveMediaUrl(value);
 
@@ -338,20 +341,40 @@ export function ImagePickerField({
     }
   }
 
-  async function handlePick() {
+  function openOptions() {
     setErr('');
-    if (Platform.OS === 'web') {
-      webInputRef.current?.click();
-      return;
-    }
+    setChooserOpen(true);
+  }
 
+  async function handlePickNative(source: 'gallery' | 'camera') {
+    setChooserOpen(false);
+    setErr('');
     try {
+      if (source === 'camera') {
+        const perm = await ImagePicker.requestCameraPermissionsAsync();
+        if (!perm.granted) {
+          setErr('Permite el acceso a la camara para tomar fotos.');
+          return;
+        }
+        const result = await ImagePicker.launchCameraAsync({
+          mediaTypes: ['images'],
+          allowsEditing: shape === 'circle',
+          aspect: shape === 'circle' ? [1, 1] : undefined,
+          quality: 0.65,
+          base64: true,
+        });
+        if (!result.canceled && result.assets[0]?.base64) {
+          const mime = result.assets[0].mimeType || 'image/jpeg';
+          await uploadDataUrl(`data:${mime};base64,${result.assets[0].base64}`);
+        }
+        return;
+      }
+
       const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (!perm.granted) {
         setErr('Permite el acceso a tus fotos para subir imagenes.');
         return;
       }
-
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ['images'],
         allowsEditing: shape === 'circle',
@@ -359,14 +382,25 @@ export function ImagePickerField({
         quality: 0.65,
         base64: true,
       });
-
       if (!result.canceled && result.assets[0]?.base64) {
         const mime = result.assets[0].mimeType || 'image/jpeg';
         await uploadDataUrl(`data:${mime};base64,${result.assets[0].base64}`);
       }
     } catch (e: any) {
-      setErr(e.message || 'Error abriendo la galeria');
+      setErr(e.message || 'Error abriendo fotos o camara');
     }
+  }
+
+  function triggerWebInput(kind: 'gallery' | 'photosApp' | 'camera') {
+    // Trigger file input synchronously inside user tap so iOS Safari & Android Chrome always open it
+    if (kind === 'camera') {
+      cameraInputRef.current?.click();
+    } else if (kind === 'photosApp') {
+      photosAppInputRef.current?.click();
+    } else {
+      galleryInputRef.current?.click();
+    }
+    setChooserOpen(false);
   }
 
   async function handleWebFileChange(e: any) {
@@ -390,22 +424,46 @@ export function ImagePickerField({
       {label ? <Text style={styles.fieldLabel}>{label}</Text> : null}
 
       {Platform.OS === 'web' ? (
-        <input
-          ref={(el) => {
-            webInputRef.current = el;
-          }}
-          type="file"
-          accept="image/*"
-          style={{ display: 'none' }}
-          onChange={handleWebFileChange}
-        />
+        <>
+          {/* Fotos / Galeria directa (iOS Fototeca / Android Photo Picker) */}
+          <input
+            ref={(el) => {
+              galleryInputRef.current = el;
+            }}
+            type="file"
+            accept="image/*"
+            style={{ display: 'none' }}
+            onChange={handleWebFileChange}
+          />
+          {/* Selector de apps del telefono (incluye Google Fotos, Galeria y Archivos en Android) */}
+          <input
+            ref={(el) => {
+              photosAppInputRef.current = el;
+            }}
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/gif"
+            style={{ display: 'none' }}
+            onChange={handleWebFileChange}
+          />
+          {/* Camara directa */}
+          <input
+            ref={(el) => {
+              cameraInputRef.current = el;
+            }}
+            type="file"
+            accept="image/*"
+            capture={shape === 'circle' ? 'user' : 'environment'}
+            style={{ display: 'none' }}
+            onChange={handleWebFileChange}
+          />
+        </>
       ) : null}
 
       {compact ? (
         <TouchableOpacity
           activeOpacity={0.8}
           disabled={uploading}
-          onPress={handlePick}
+          onPress={openOptions}
           style={styles.compactCamBtn}
         >
           {uploading ? (
@@ -425,7 +483,7 @@ export function ImagePickerField({
               />
               <View style={{ flex: 1, gap: 6 }}>
                 <TouchableOpacity
-                  onPress={handlePick}
+                  onPress={openOptions}
                   disabled={uploading}
                   style={styles.imgActionBtn}
                 >
@@ -445,7 +503,7 @@ export function ImagePickerField({
             <TouchableOpacity
               activeOpacity={0.8}
               disabled={uploading}
-              onPress={handlePick}
+              onPress={openOptions}
               style={styles.uploadDrop}
             >
               {uploading ? (
@@ -462,6 +520,67 @@ export function ImagePickerField({
       )}
 
       {err ? <Text style={styles.errText}>⚠️ {err}</Text> : null}
+
+      <ModalSheet
+        visible={chooserOpen}
+        title="Seleccionar foto"
+        onClose={() => setChooserOpen(false)}
+      >
+        <View style={{ gap: 10 }}>
+          <TouchableOpacity
+            activeOpacity={0.85}
+            onPress={() =>
+              Platform.OS === 'web' ? triggerWebInput('gallery') : handlePickNative('gallery')
+            }
+            style={styles.sourceBtn}
+          >
+            <View style={styles.sourceIconWrap}>
+              <Text style={{ fontSize: 24 }}>🖼️</Text>
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.sourceTitle}>Fotos / Galeria</Text>
+              <Text style={styles.sourceSub}>Elegir una imagen de tu carrete o albumes</Text>
+            </View>
+            <Text style={styles.sourceArrow}>›</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            activeOpacity={0.85}
+            onPress={() =>
+              Platform.OS === 'web' ? triggerWebInput('camera') : handlePickNative('camera')
+            }
+            style={styles.sourceBtn}
+          >
+            <View style={styles.sourceIconWrap}>
+              <Text style={{ fontSize: 24 }}>📸</Text>
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.sourceTitle}>Tomar foto (Camara)</Text>
+              <Text style={styles.sourceSub}>Usar la camara de tu telefono ahora</Text>
+            </View>
+            <Text style={styles.sourceArrow}>›</Text>
+          </TouchableOpacity>
+
+          {Platform.OS === 'web' ? (
+            <TouchableOpacity
+              activeOpacity={0.85}
+              onPress={() => triggerWebInput('photosApp')}
+              style={styles.sourceBtn}
+            >
+              <View style={styles.sourceIconWrap}>
+                <Text style={{ fontSize: 24 }}>📁</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.sourceTitle}>App de Fotos / Archivos</Text>
+                <Text style={styles.sourceSub}>
+                  Abrir el selector de apps (Google Fotos, Galeria, Archivos)
+                </Text>
+              </View>
+              <Text style={styles.sourceArrow}>›</Text>
+            </TouchableOpacity>
+          ) : null}
+        </View>
+      </ModalSheet>
     </View>
   );
 }
@@ -636,6 +755,42 @@ const createStyles = (COLORS: ThemeColors) =>
     justifyContent: 'center',
   },
   errText: { fontSize: 12, color: COLORS.danger, fontWeight: '700', marginTop: 4 },
+  sourceBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    padding: 13,
+    borderRadius: 16,
+    backgroundColor: COLORS.surfaceMuted,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
+  sourceIconWrap: {
+    width: 44,
+    height: 44,
+    borderRadius: 12,
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sourceTitle: {
+    fontSize: 15,
+    fontFamily: FONTS.bold,
+    color: COLORS.secondary,
+  },
+  sourceSub: {
+    fontSize: 12,
+    fontFamily: FONTS.regular,
+    color: COLORS.textMuted,
+    marginTop: 2,
+  },
+  sourceArrow: {
+    fontSize: 22,
+    fontFamily: FONTS.bold,
+    color: COLORS.primary,
+  },
   lightboxBackdrop: {
     flex: 1,
     backgroundColor: 'rgba(10, 10, 20, 0.92)',
